@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Check, Clock, Copy, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowDown, Check, Clock, Copy, Instagram, MessageCircle } from "lucide-react";
+import ggsBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import {
@@ -9,9 +10,11 @@ import {
   GGS_PROMO_KODE,
   GGS_PROMO_PERIODE,
   GGS_PROMO_SYARAT,
+  GGS_STUDIO,
   hargaNormalGgs,
   hargaPromoGgsTeks,
   promoGgsAktif,
+  waBookGgsUrl,
   waPromoGgsUrl,
 } from "@/data/ggs-beauty-promo";
 
@@ -44,12 +47,32 @@ export default function PromoGgsBeautyPage() {
       />
       <main className="ggs-page">
         <section className="ggs-hero">
+          <img src={ggsBannerImage} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="ggs-hero-photo" />
           <div className="ggs-hero-inner">
-            <p className="ggs-eyebrow"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Nempo × GGS Beauty</p>
+            <p className="ggs-brand" aria-label="Nempo bersama GGS Beauty dan Barber">
+              <span className="ggs-brand-nempo">Nempo</span>
+              <span className="ggs-brand-x" aria-hidden="true">×</span>
+              <span className="ggs-brand-script">Beauty</span>
+              <span className="ggs-brand-x" aria-hidden="true">×</span>
+              <span className="ggs-brand-script ggs-brand-barber">Barber</span>
+            </p>
+            <p className="ggs-ribbon">Natal &amp; Tahun Baru · {GGS_PROMO_PERIODE}</p>
             <h1 className="ggs-title">
-              Promo Nataru GGS Beauty, <span className="ggs-title-gold">hemat {GGS_PROMO_DISKON_PERSEN}%</span> lewat Nempo
+              Promo Nataru GGS, <span className="ggs-title-pink">hemat {GGS_PROMO_DISKON_PERSEN}%</span> lewat Nempo
             </h1>
-            <p className="ggs-lead">Promo Natal &amp; Tahun Baru {GGS_PROMO_PERIODE} untuk treatment tertentu. Pesan dari halaman ini atau sebutkan kode promo Nempo.</p>
+
+            <div className="ggs-deal">
+              <div className="ggs-deal-off">
+                <span className="ggs-deal-label">Diskon</span>
+                <span className="ggs-deal-num">{GGS_PROMO_DISKON_PERSEN}%</span>
+              </div>
+              <div className="ggs-deal-terms">
+                <p className="ggs-deal-head">Treatment tertentu</p>
+                <ul>
+                  {GGS_PROMO_SYARAT.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+              </div>
+            </div>
 
             <div className="ggs-ticket">
               <div className="min-w-0">
@@ -61,13 +84,13 @@ export default function PromoGgsBeautyPage() {
                 {tersalin ? "Tersalin" : "Salin"}
               </button>
             </div>
-            <p className="ggs-valid" data-aktif={aktif}>
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {aktif ? `Berlaku sampai ${GGS_PROMO_BERLAKU_SAMPAI}` : `Promo sudah berakhir pada ${GGS_PROMO_BERLAKU_SAMPAI}`}
-            </p>
-            <ul className="ggs-terms">
-              {GGS_PROMO_SYARAT.map((x) => <li key={x}>{x}</li>)}
-            </ul>
+            <div className="ggs-hero-foot">
+              <p className="ggs-valid" data-aktif={aktif}>
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {aktif ? `Berlaku sampai ${GGS_PROMO_BERLAKU_SAMPAI}` : `Promo sudah berakhir pada ${GGS_PROMO_BERLAKU_SAMPAI}`}
+              </p>
+              <a href="#ggs-treatments" className="ggs-jump">Lihat daftar harga <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" /></a>
+            </div>
           </div>
         </section>
 
@@ -138,6 +161,28 @@ export default function PromoGgsBeautyPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="ggs-footer" aria-label="Kontak GGS Beauty dan Barber">
+          {GGS_STUDIO.map((st) => (
+            <div key={st.id} className="ggs-foot-panel" data-studio={st.id}>
+              <p className="ggs-foot-name">{st.nama}</p>
+              <p className="ggs-foot-sub">{st.sub}</p>
+              <a href={`https://instagram.com/${st.instagram}`} target="_blank" rel="noopener noreferrer" className="ggs-foot-ig">
+                <Instagram className="h-3.5 w-3.5" aria-hidden="true" />@{st.instagram}
+              </a>
+              <p className="ggs-foot-wa">WA {st.wa}</p>
+            </div>
+          ))}
+          <button
+            type="button"
+            disabled={!aktif}
+            onClick={() => window.open(waBookGgsUrl(), "_blank", "noopener,noreferrer")}
+            className="ggs-book"
+            aria-label="Book now lewat WhatsApp Nempo"
+          >
+            <span>Book</span><span>Now!</span>
+          </button>
         </section>
       </main>
     </Layout>

@@ -19,7 +19,8 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
 import { festiveSeason } from "@/lib/festive-season";
-import { GgsPromoCard } from "@/components/ggs-promo-card";
+import ggsPromoBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
+import { GGS_PROMO_BERLAKU_SAMPAI, GGS_PROMO_DISKON_PERSEN, GGS_PROMO_KODE, promoGgsAktif } from "@/data/ggs-beauty-promo";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
@@ -41,6 +42,8 @@ type HeroBanner = {
   sort_order: number;
   active: boolean;
   instagramHandle?: string;
+  /** Warna tombol dan penanda mengikuti mitra. */
+  theme?: "ggs";
 };
 
 
@@ -141,6 +144,23 @@ const LOMBA_HERO_SLIDE: HeroBanner = {
   accent: "#B7791F",
   sort_order: 0,
   active: true,
+};
+
+/** Slide pertama Beranda selama promo GGS Beauty masih berlaku. */
+const GGS_PROMO_HERO_SLIDE: HeroBanner = {
+  id: 102,
+  title: `Diskon ${GGS_PROMO_DISKON_PERSEN}% treatment GGS Beauty`,
+  subtitle: "Promo",
+  description: `Promo Natal & Tahun Baru. Pakai kode ${GGS_PROMO_KODE}, berlaku sampai ${GGS_PROMO_BERLAKU_SAMPAI}.`,
+  category: "NEMPO × GGS BEAUTY",
+  btn_text: "Lihat promo",
+  link: "/promo-ggs-beauty",
+  image: ggsPromoBannerImage,
+  accent: "#E0257A",
+  sort_order: 0,
+  active: true,
+  instagramHandle: "ggsbeauty.hair.co",
+  theme: "ggs",
 };
 
 /** Built-in Beranda slides; the key links each one to its row in Admin → Banner Beranda. */
@@ -304,7 +324,10 @@ export default function Home() {
   const [partnersDb, setPartnersDb] = useState<{ id: number; name: string; color: string }[]>([]);
   const [bannerRows, setBannerRows] = useState<BannerRow[]>([]);
   const heroSlides: HeroSlide[] = useMemo(() => applyBannerRows<HeroSlide>(
-    BUILTIN_HERO_SLIDES as { key: string; slide: HeroSlide }[],
+    [
+      ...(promoGgsAktif(new Date()) ? [{ key: "promo-ggs-beauty", slide: GGS_PROMO_HERO_SLIDE }] : []),
+      ...BUILTIN_HERO_SLIDES,
+    ] as { key: string; slide: HeroSlide }[],
     bannerRows,
     (row) => ({
       id: 5000 + (row.sort_order ?? 0), title: row.title ?? "", subtitle: row.subtitle ?? "",
@@ -633,6 +656,7 @@ export default function Home() {
             const isDigitalService = "kind" in slide && slide.kind === "digital-service";
             const isKalaMuda = "kind" in slide && slide.kind === "kala-muda";
             const isWelcomeVideo = "kind" in slide && slide.kind === "welcome-video";
+            const isGgs = "theme" in slide && slide.theme === "ggs";
             const instagramHandle = "instagramHandle" in slide && slide.instagramHandle
               ? slide.instagramHandle
               : "nempo.id";
@@ -829,7 +853,7 @@ export default function Home() {
                       </p>
                     ) : (
                       <p className="mb-2 flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold text-white/75">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#ffc300]" aria-hidden="true" />
+                        <span className={`h-1.5 w-1.5 rounded-full ${isGgs ? "bg-(--ggs-pink)" : "bg-[#ffc300]"}`} aria-hidden="true" />
                         {copy.place}
                       </p>
                     )}
@@ -853,10 +877,12 @@ export default function Home() {
                       onClick={(event) => event.stopPropagation()}
                       className={isWelcomeVideo
                         ? "mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#ffc300] px-4 py-2.5 text-[11px] md:text-[13px] font-extrabold text-[#2d1652] shadow-xl shadow-black/25 transition-transform hover:-translate-y-0.5"
+                        : isGgs
+                        ? "mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-(--ggs-pink) px-4 py-2.5 text-[11px] md:text-[13px] font-extrabold text-white shadow-xl shadow-black/30"
                         : "mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[10px] md:text-[11px] font-extrabold text-slate-900 shadow-xl shadow-black/15"}
                     >
                       {copy.cta}
-                      <ArrowRight className={isWelcomeVideo ? "h-3.5 w-3.5" : "h-3.5 w-3.5 text-[#0194f3]"} />
+                      <ArrowRight className={isWelcomeVideo || isGgs ? "h-3.5 w-3.5" : "h-3.5 w-3.5 text-[#0194f3]"} />
                     </Link>
                   </div>
                 </div>
@@ -987,7 +1013,6 @@ export default function Home() {
         {/* ── Categories ── */}
         <section className="home-section-categories">
           <CategoryGrid />
-          <GgsPromoCard />
         </section>
 
         {/* ── Nempo service CTA ── */}

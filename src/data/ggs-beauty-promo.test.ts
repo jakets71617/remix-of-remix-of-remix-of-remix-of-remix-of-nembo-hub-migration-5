@@ -4,6 +4,7 @@ import {
   hargaNormalGgs,
   hargaPromoGgs,
   hargaPromoGgsTeks,
+  pesanBookGgs,
   pesanPromoGgs,
   promoGgsAktif,
   waPromoGgsUrl,
@@ -50,5 +51,9 @@ describe("promo GGS Beauty", () => {
     expect(pesan).toContain("Nama: Waxing kaki");
     expect(pesan).toContain("Harga normal: Rp130.000");
     expect(pesan).toContain("Harga promo: Rp91.000 (diskon 30%)");
+  });
+
+  it("menyertakan kode promo di pesan Book Now", () => {
+    expect(pesanBookGgs()).toContain("GGSXNEMPO");
   });
 });

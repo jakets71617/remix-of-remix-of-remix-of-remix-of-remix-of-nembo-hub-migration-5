@@ -10,6 +10,12 @@ export const GGS_PROMO_BERLAKU_SAMPAI = "31 Desember 2026";
 export const GGS_PROMO_PERIODE = "14 – 31 Desember 2026";
 export const GGS_PROMO_SYARAT = ["Wajib reservasi dan bayar penuh di muka", "Tidak bisa dadakan"];
 
+/** Kontak kedua studio GGS, seperti tertulis di poster promo. */
+export const GGS_STUDIO = [
+  { id: "beauty", nama: "Beauty", sub: "Salon & Spa", instagram: "ggsbeauty.hair.co", wa: "0823-4277-7723" },
+  { id: "barber", nama: "Barber", sub: "Barber Shop", instagram: "hairstudio.ggs.grt", wa: "0813-3335-9200" },
+] as const;
+
 export type GgsTreatment = {
   nama: string;
   /** Keterangan singkat, misalnya durasi atau isi paket. */
@@ -294,4 +300,18 @@ export function pesanPromoGgs(t: GgsTreatment, kelompok: string): string {
 
 export function waPromoGgsUrl(t: GgsTreatment, kelompok: string): string {
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanPromoGgs(t, kelompok))}`;
+}
+
+/** Pesan umum dari tombol "Book Now": belum memilih treatment, kode tetap ikut. */
+export function pesanBookGgs(): string {
+  return susunPesanWa({
+    judul: "Reservasi GGS Beauty & Barber",
+    salam: "Halo Nempo, saya ingin reservasi treatment GGS lewat Nempo.",
+    bagian: [{ judul: "Kode promo", baris: [GGS_PROMO_KODE] }],
+    penutup: "Mohon info treatment dan jadwal yang tersedia. Terima kasih.",
+  });
+}
+
+export function waBookGgsUrl(): string {
+  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanBookGgs())}`;
 }
