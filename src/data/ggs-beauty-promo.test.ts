@@ -7,6 +7,8 @@ import {
   pesanBookGgs,
   pesanPromoGgs,
   promoGgsAktif,
+  studioKategoriGgs,
+  waBookGgsUrl,
   waPromoGgsUrl,
 } from "./ggs-beauty-promo";
 
@@ -43,17 +45,32 @@ describe("promo GGS Beauty", () => {
     expect(promoGgsAktif(new Date("2026-12-31T17:00:00Z"))).toBe(false);
   });
 
-  it("mengirim pesanan ke WhatsApp Nempo dengan kode GGSXNEMPO", () => {
+  const form = { nama: "Sinta", tanggal: "2026-12-20", jam: "14:00", catatan: "Datang berdua" };
+
+  it("mengirim pesanan treatment salon ke nomor GGS Beauty dengan kode GGSXNEMPO", () => {
     const { t, kelompok } = cari("body", "Waxing kaki");
-    expect(waPromoGgsUrl(t, kelompok).startsWith("https://wa.me/6285724981356?text=")).toBe(true);
-    const pesan = pesanPromoGgs(t, kelompok);
+    expect(studioKategoriGgs("body")).toBe("beauty");
+    expect(waPromoGgsUrl(t, kelompok, "beauty", form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
+    const pesan = pesanPromoGgs(t, kelompok, "beauty", form);
     expect(pesan).toContain("*Kode promo*\nGGSXNEMPO");
+    expect(pesan).toContain("Nama: Sinta");
+    expect(pesan).toContain("Tanggal: 20 Desember 2026");
+    expect(pesan).toContain("Jam: 14:00");
     expect(pesan).toContain("Nama: Waxing kaki");
-    expect(pesan).toContain("Harga normal: Rp130.000");
     expect(pesan).toContain("Harga promo: Rp91.000 (diskon 30%)");
   });
 
-  it("menyertakan kode promo di pesan Book Now", () => {
-    expect(pesanBookGgs()).toContain("GGSXNEMPO");
+  it("mengirim pesanan barber ke nomor GGS Barber dengan kode GGSXNEMPO", () => {
+    const { t, kelompok } = cari("barber", "Perming");
+    expect(studioKategoriGgs("barber")).toBe("barber");
+    const url = waPromoGgsUrl(t, kelompok, "barber", form);
+    expect(url.startsWith("https://wa.me/6281333359200?text=")).toBe(true);
+    expect(decodeURIComponent(url)).toContain("GGSXNEMPO");
+  });
+
+  it("menyertakan kode promo di pesan Book Now ke studio yang dipilih", () => {
+    expect(pesanBookGgs("barber", { ...form, treatment: "Potong rambut" })).toContain("GGSXNEMPO");
+    expect(waBookGgsUrl("barber", form).startsWith("https://wa.me/6281333359200?text=")).toBe(true);
+    expect(waBookGgsUrl("beauty", form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
   });
 });

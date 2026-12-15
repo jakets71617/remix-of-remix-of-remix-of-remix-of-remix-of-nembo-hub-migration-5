@@ -3213,3 +3213,28 @@ html, body, #root {
   .ggs-foot-ig { font-size: .66rem; padding: .45rem .6rem; }
   .ggs-foot-ig svg { display: none; }
 }
+
+/* Formulir reservasi GGS */
+.ggs-dialog { width: calc(100% - 1.5rem); max-width: 26rem; padding: 1.25rem; border-radius: 1.25rem; border: 2px solid var(--ggs-pink); background: var(--ggs-paper); color: var(--ggs-ink); }
+.ggs-form { display: grid; gap: .8rem; }
+.ggs-form-title { font-size: 1.15rem; font-weight: 800; text-align: left; }
+.ggs-form-desc { font-size: .8rem; line-height: 1.5; text-align: left; color: var(--ggs-muted); }
+.ggs-form-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .7rem .85rem; border-radius: .9rem; color: var(--ggs-paper); background: var(--ggs-black); }
+.ggs-form-item-name { font-size: .9rem; font-weight: 700; line-height: 1.3; }
+.ggs-form-item-group { font-size: .72rem; color: color-mix(in oklab, var(--ggs-paper) 70%, transparent); }
+.ggs-form-item-price { font-size: .9rem; font-weight: 800; white-space: nowrap; color: var(--ggs-pink-soft); }
+.ggs-form-studio { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.ggs-form-studio legend { margin-bottom: .35rem; }
+.ggs-form-radio { display: flex; flex-direction: column; padding: .6rem .8rem; border-radius: .9rem; border: 2px solid var(--ggs-line); cursor: pointer; }
+.ggs-form-radio[data-aktif="true"] { border-color: var(--ggs-pink); background: color-mix(in oklab, var(--ggs-pink) 8%, var(--ggs-paper)); }
+.ggs-form-radio:focus-within { outline: 2px solid var(--ggs-pink); outline-offset: 2px; }
+.ggs-form-radio-name { font-size: .92rem; font-weight: 800; }
+.ggs-form-radio-sub { font-size: .72rem; color: var(--ggs-muted); }
+.ggs-field { display: grid; gap: .3rem; min-width: 0; }
+.ggs-field-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .6rem; }
+.ggs-form-label { font-size: .72rem; font-weight: 700; color: var(--ggs-ink); }
+.ggs-input { width: 100%; min-width: 0; padding: .6rem .75rem; border-radius: .7rem; font-size: 1rem; color: var(--ggs-ink); background: var(--ggs-paper); border: 1px solid var(--ggs-line); }
+.ggs-input:focus { outline: 2px solid var(--ggs-pink); outline-offset: 1px; }
+.ggs-input-kode { font-weight: 800; letter-spacing: .12em; color: var(--ggs-pink); background: var(--ggs-blush); border-style: dashed; border-color: var(--ggs-pink); }
+.ggs-form-submit { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .8rem 1rem; border-radius: 9999px; font-size: .9rem; font-weight: 800; color: var(--ggs-paper); background: var(--ggs-wa); }
+.ggs-form-submit:active { transform: scale(.98); }

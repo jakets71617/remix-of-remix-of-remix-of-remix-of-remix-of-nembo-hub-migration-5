@@ -10,6 +10,7 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 16 Des 2026: Pesan promo GGS lewat formulir; treatment barber terkirim ke WhatsApp GGS Barber, treatment salon ke GGS Beauty, kode promo ikut otomatis.
 - [x] 16 Des 2026: Percantik bagian Nempo × GGS Beauty (banner beranda + halaman promo): warna pink-hitam seperti poster GGS, tanpa ikon bintang, bagian bawah halaman disamakan desainnya.
 - [x] 16 Des 2026: Promo GGS Beauty jadi banner nomor 1 di carousel beranda (kartu di bawah menu dipindah ke sana); hilang sendiri setelah promo berakhir.
 - [x] 16 Des 2026: Halaman promo GGS Beauty memakai daftar harga asli GGS (diskon 30% treatment tertentu, 14–31 Des 2026).

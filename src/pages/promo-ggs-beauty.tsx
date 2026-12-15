@@ -3,6 +3,7 @@ import { ArrowDown, Check, Clock, Copy, Instagram, MessageCircle } from "lucide-
 import ggsBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
+import { GgsOrderDialog, type GgsOrderTarget } from "@/components/ggs-order-dialog";
 import {
   GGS_KATEGORI,
   GGS_PROMO_BERLAKU_SAMPAI,
@@ -14,20 +15,20 @@ import {
   hargaNormalGgs,
   hargaPromoGgsTeks,
   promoGgsAktif,
-  waBookGgsUrl,
-  waPromoGgsUrl,
+  studioKategoriGgs,
 } from "@/data/ggs-beauty-promo";
 
 const LANGKAH = [
   { judul: "Pilih treatment", isi: "Tekan tombol pesan pada treatment yang kamu mau." },
-  { judul: "Kirim pesan WhatsApp", isi: `Pesan sudah terisi otomatis lengkap dengan kode ${GGS_PROMO_KODE}. Tinggal kirim.` },
-  { judul: "Datang dan nikmati", isi: "Tim Nempo mengatur jadwalmu di GGS Beauty. Promo wajib reservasi dan bayar penuh di muka." },
+  { judul: "Isi formulir singkat", isi: `Nama, tanggal, dan jam. Kode ${GGS_PROMO_KODE} sudah terisi otomatis.` },
+  { judul: "Kirim ke WhatsApp GGS", isi: "Treatment salon terkirim ke GGS Beauty, treatment barber ke GGS Barber. Promo wajib reservasi dan bayar penuh di muka." },
 ];
 
 export default function PromoGgsBeautyPage() {
   const aktif = promoGgsAktif(new Date());
   const [tersalin, setTersalin] = useState(false);
   const [tab, setTab] = useState(GGS_KATEGORI[0]?.id ?? "");
+  const [pesanan, setPesanan] = useState<GgsOrderTarget | null>(null);
   const kategori = GGS_KATEGORI.find((k) => k.id === tab) ?? GGS_KATEGORI[0];
 
   const salinKode = () => {
@@ -132,9 +133,9 @@ export default function PromoGgsBeautyPage() {
                         <button
                           type="button"
                           disabled={!aktif}
-                          onClick={() => window.open(waPromoGgsUrl(t, kel.judul), "_blank", "noopener,noreferrer")}
+                          onClick={() => setPesanan({ treatment: t, kelompok: kel.judul, studio: studioKategoriGgs(kategori.id) })}
                           className="ggs-order"
-                          aria-label={`Pesan ${t.nama} (${kel.judul}) lewat WhatsApp`}
+                          aria-label={`Pesan ${t.nama} (${kel.judul})`}
                         >
                           <MessageCircle className="h-4 w-4" aria-hidden="true" />
                           Pesan
@@ -177,13 +178,14 @@ export default function PromoGgsBeautyPage() {
           <button
             type="button"
             disabled={!aktif}
-            onClick={() => window.open(waBookGgsUrl(), "_blank", "noopener,noreferrer")}
+            onClick={() => setPesanan({ studio: "beauty" })}
             className="ggs-book"
-            aria-label="Book now lewat WhatsApp Nempo"
+            aria-label="Book now, isi formulir reservasi"
           >
             <span>Book</span><span>Now!</span>
           </button>
         </section>
+        <GgsOrderDialog target={pesanan} onClose={() => setPesanan(null)} />
       </main>
     </Layout>
   );

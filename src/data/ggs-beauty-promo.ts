@@ -1,7 +1,6 @@
 import { susunPesanWa } from "@/lib/wa-message";
-import { NEMPO_WA_URL } from "@/lib/contact";
 
-/** Promo kerja sama Nempo × GGS Beauty. Browser-safe: tanpa database, pesanan lewat WhatsApp Nempo. */
+/** Promo kerja sama Nempo × GGS Beauty. Browser-safe: tanpa database, pesanan lewat formulir ke WhatsApp studio GGS. */
 export const GGS_PROMO_KODE = "GGSXNEMPO";
 export const GGS_PROMO_DISKON_PERSEN = 30;
 /** Hari terakhir promo (termasuk), dihitung dalam WIB. */
@@ -10,11 +9,18 @@ export const GGS_PROMO_BERLAKU_SAMPAI = "31 Desember 2026";
 export const GGS_PROMO_PERIODE = "14 – 31 Desember 2026";
 export const GGS_PROMO_SYARAT = ["Wajib reservasi dan bayar penuh di muka", "Tidak bisa dadakan"];
 
-/** Kontak kedua studio GGS, seperti tertulis di poster promo. */
+/** Kontak kedua studio GGS, seperti tertulis di poster promo. Pesanan dikirim ke nomor studionya. */
 export const GGS_STUDIO = [
-  { id: "beauty", nama: "Beauty", sub: "Salon & Spa", instagram: "ggsbeauty.hair.co", wa: "0823-4277-7723" },
-  { id: "barber", nama: "Barber", sub: "Barber Shop", instagram: "hairstudio.ggs.grt", wa: "0813-3335-9200" },
+  { id: "beauty", nama: "Beauty", sub: "Salon & Spa", untuk: "Perempuan", instagram: "ggsbeauty.hair.co", wa: "0823-4277-7723", waUrl: "https://wa.me/6282342777723" },
+  { id: "barber", nama: "Barber", sub: "Barber Shop", untuk: "Laki-laki", instagram: "hairstudio.ggs.grt", wa: "0813-3335-9200", waUrl: "https://wa.me/6281333359200" },
 ] as const;
+export type GgsStudioId = (typeof GGS_STUDIO)[number]["id"];
+export const ggsStudio = (id: GgsStudioId) => GGS_STUDIO.find((s) => s.id === id) ?? GGS_STUDIO[0];
+/** Kategori Barber dilayani studio barber; sisanya salon Beauty. */
+export const studioKategoriGgs = (kategoriId: string): GgsStudioId => (kategoriId === "barber" ? "barber" : "beauty");
+
+/** Isi formulir pesanan; tidak disimpan, hanya dijadikan pesan WhatsApp. */
+export type GgsPesanan = { nama: string; tanggal: string; jam: string; treatment?: string; catatan?: string };
 
 export type GgsTreatment = {
   nama: string;
@@ -276,12 +282,27 @@ export function promoGgsAktif(now: Date): boolean {
   return tanggal <= GGS_PROMO_HARI_TERAKHIR;
 }
 
-export function pesanPromoGgs(t: GgsTreatment, kelompok: string): string {
+const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+/** "2026-12-20" menjadi "20 Desember 2026". */
+export function tanggalGgs(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const bulan = BULAN[(m ?? 0) - 1];
+  return y && bulan && d ? `${d} ${bulan} ${y}` : iso;
+}
+
+const bagianPemesan = (f: GgsPesanan) => ({
+  judul: "Data pemesan",
+  baris: [`Nama: ${f.nama.trim()}`, `Tanggal: ${tanggalGgs(f.tanggal)}`, `Jam: ${f.jam}`, f.catatan?.trim() && `Catatan: ${f.catatan.trim()}`],
+});
+const BAGIAN_KODE = { judul: "Kode promo", baris: [GGS_PROMO_KODE] };
+
+export function pesanPromoGgs(t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan): string {
   const promo = hargaPromoGgsTeks(t);
   return susunPesanWa({
-    judul: "Pesan Treatment GGS Beauty",
-    salam: "Halo Nempo, saya ingin pesan treatment GGS Beauty lewat Nempo.",
+    judul: `Reservasi GGS ${ggsStudio(studio).nama}`,
+    salam: `Halo GGS ${ggsStudio(studio).nama}, saya ingin reservasi treatment dengan promo dari Nempo.id.`,
     bagian: [
+      bagianPemesan(f),
       {
         judul: "Treatment",
         baris: [
@@ -292,26 +313,30 @@ export function pesanPromoGgs(t: GgsTreatment, kelompok: string): string {
           promo ? `Harga promo: ${promo} (diskon ${GGS_PROMO_DISKON_PERSEN}%)` : "Promo: tidak termasuk promo",
         ],
       },
-      { judul: "Kode promo", baris: [GGS_PROMO_KODE] },
+      BAGIAN_KODE,
     ],
-    penutup: "Mohon info jadwal yang tersedia. Terima kasih.",
+    penutup: "Mohon konfirmasi jadwalnya. Terima kasih.",
   });
 }
 
-export function waPromoGgsUrl(t: GgsTreatment, kelompok: string): string {
-  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanPromoGgs(t, kelompok))}`;
+export function waPromoGgsUrl(t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan): string {
+  return `${ggsStudio(studio).waUrl}?text=${encodeURIComponent(pesanPromoGgs(t, kelompok, studio, f))}`;
 }
 
-/** Pesan umum dari tombol "Book Now": belum memilih treatment, kode tetap ikut. */
-export function pesanBookGgs(): string {
+/** Pesan dari tombol "Book Now": treatment ditulis sendiri, kode tetap ikut. */
+export function pesanBookGgs(studio: GgsStudioId, f: GgsPesanan): string {
   return susunPesanWa({
-    judul: "Reservasi GGS Beauty & Barber",
-    salam: "Halo Nempo, saya ingin reservasi treatment GGS lewat Nempo.",
-    bagian: [{ judul: "Kode promo", baris: [GGS_PROMO_KODE] }],
-    penutup: "Mohon info treatment dan jadwal yang tersedia. Terima kasih.",
+    judul: `Reservasi GGS ${ggsStudio(studio).nama}`,
+    salam: `Halo GGS ${ggsStudio(studio).nama}, saya ingin reservasi treatment dengan promo dari Nempo.id.`,
+    bagian: [
+      bagianPemesan(f),
+      { judul: "Treatment", baris: [f.treatment?.trim() && `Nama: ${f.treatment.trim()}`] },
+      BAGIAN_KODE,
+    ],
+    penutup: "Mohon konfirmasi jadwalnya. Terima kasih.",
   });
 }
 
-export function waBookGgsUrl(): string {
-  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanBookGgs())}`;
+export function waBookGgsUrl(studio: GgsStudioId, f: GgsPesanan): string {
+  return `${ggsStudio(studio).waUrl}?text=${encodeURIComponent(pesanBookGgs(studio, f))}`;
 }
