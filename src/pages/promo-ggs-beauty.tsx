@@ -5,7 +5,6 @@ import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { GgsOrderDialog, type GgsOrderTarget } from "@/components/ggs-order-dialog";
 import {
-  GGS_KATEGORI,
   GGS_PROMO_BERLAKU_SAMPAI,
   GGS_PROMO_DISKON_PERSEN,
   GGS_PROMO_KODE,
@@ -15,21 +14,24 @@ import {
   hargaNormalGgs,
   hargaPromoGgsTeks,
   promoGgsAktif,
-  studioKategoriGgs,
+  kategoriStudioGgs,
+  type GgsStudioId,
 } from "@/data/ggs-beauty-promo";
 
 const LANGKAH = [
   { judul: "Pilih treatment", isi: "Tekan tombol pesan pada treatment yang kamu mau." },
   { judul: "Isi formulir singkat", isi: `Nama, tanggal, dan jam. Kode ${GGS_PROMO_KODE} sudah terisi otomatis.` },
-  { judul: "Kirim ke WhatsApp GGS", isi: "Treatment salon terkirim ke GGS Beauty, treatment barber ke GGS Barber. Promo wajib reservasi dan bayar penuh di muka." },
+  { judul: "Kirim ke WhatsApp GGS", isi: "Treatment salon terkirim ke GGS Beauty, treatment barber ke GGS Barber." },
 ];
 
 export default function PromoGgsBeautyPage() {
   const aktif = promoGgsAktif(new Date());
   const [tersalin, setTersalin] = useState(false);
-  const [tab, setTab] = useState(GGS_KATEGORI[0]?.id ?? "");
+  const [studio, setStudio] = useState<GgsStudioId>("beauty");
+  const [tab, setTab] = useState("");
   const [pesanan, setPesanan] = useState<GgsOrderTarget | null>(null);
-  const kategori = GGS_KATEGORI.find((k) => k.id === tab) ?? GGS_KATEGORI[0];
+  const daftarKategori = kategoriStudioGgs(studio);
+  const kategori = daftarKategori.find((k) => k.id === tab) ?? daftarKategori[0];
 
   const salinKode = () => {
     void navigator.clipboard?.writeText(GGS_PROMO_KODE).then(() => {
@@ -97,14 +99,22 @@ export default function PromoGgsBeautyPage() {
 
         <section className="ggs-section" aria-labelledby="ggs-treatments">
           <h2 id="ggs-treatments" className="ggs-h2">Pilih treatment</h2>
+          <div className="ggs-studio-switch" role="group" aria-label="Pilih untuk cewek atau cowok">
+            {GGS_STUDIO.map((st) => (
+              <button key={st.id} type="button" aria-pressed={st.id === studio} data-studio={st.id} onClick={() => setStudio(st.id)} className="ggs-studio-btn">
+                <span className="ggs-studio-untuk">{st.untuk}</span>
+                <span className="ggs-studio-nama">GGS {st.nama} · {st.sub}</span>
+              </button>
+            ))}
+          </div>
           <div className="ggs-tabs" role="tablist" aria-label="Kategori treatment">
-            {GGS_KATEGORI.map((k) => (
+            {daftarKategori.map((k) => (
               <button key={k.id} type="button" role="tab" id={`ggs-tab-${k.id}`} aria-selected={k.id === kategori?.id} onClick={() => setTab(k.id)} className="ggs-tab">
                 {k.label}
               </button>
             ))}
           </div>
-          <div role="tabpanel" aria-labelledby={`ggs-tab-${kategori?.id ?? ""}`}>
+          <div role="tabpanel" aria-labelledby={`ggs-tab-${kategori?.id ?? ""}`} className="ggs-groups">
             {kategori?.kelompok.map((kel) => (
               <div key={kel.judul} className="ggs-group">
                 <h3 className="ggs-group-title">{kel.judul}</h3>
@@ -133,7 +143,7 @@ export default function PromoGgsBeautyPage() {
                         <button
                           type="button"
                           disabled={!aktif}
-                          onClick={() => setPesanan({ treatment: t, kelompok: kel.judul, studio: studioKategoriGgs(kategori.id) })}
+                          onClick={() => setPesanan({ treatment: t, kelompok: kel.judul, studio })}
                           className="ggs-order"
                           aria-label={`Pesan ${t.nama} (${kel.judul})`}
                         >
@@ -178,7 +188,7 @@ export default function PromoGgsBeautyPage() {
           <button
             type="button"
             disabled={!aktif}
-            onClick={() => setPesanan({ studio: "beauty" })}
+            onClick={() => setPesanan({ studio })}
             className="ggs-book"
             aria-label="Book now, isi formulir reservasi"
           >

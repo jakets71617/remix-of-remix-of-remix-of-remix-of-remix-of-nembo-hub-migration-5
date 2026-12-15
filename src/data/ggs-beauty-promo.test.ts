@@ -4,6 +4,7 @@ import {
   hargaNormalGgs,
   hargaPromoGgs,
   hargaPromoGgsTeks,
+  kategoriStudioGgs,
   pesanBookGgs,
   pesanPromoGgs,
   promoGgsAktif,
@@ -37,7 +38,7 @@ describe("promo GGS Beauty", () => {
     expect(hair).toHaveLength(15);
     expect(hair.every((t) => !t.promo)).toBe(true);
     expect(hargaPromoGgsTeks(cari("paket-anak", "Potong rambut").t)).toBeNull();
-    expect(hargaPromoGgsTeks(cari("barber", "Paket G (Ganteng)").t)).toBeNull();
+    expect(hargaPromoGgsTeks(cari("barber-styling", "Paket G (Ganteng)").t)).toBeNull();
   });
 
   it("berlaku sampai akhir 31 Desember 2026 WIB", () => {
@@ -52,20 +53,53 @@ describe("promo GGS Beauty", () => {
     expect(studioKategoriGgs("body")).toBe("beauty");
     expect(waPromoGgsUrl(t, kelompok, "beauty", form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
     const pesan = pesanPromoGgs(t, kelompok, "beauty", form);
-    expect(pesan).toContain("*Kode promo*\nGGSXNEMPO");
+    expect(pesan).toContain("*Promo*\nKode promo: GGSXNEMPO");
     expect(pesan).toContain("Nama: Sinta");
-    expect(pesan).toContain("Tanggal: 20 Desember 2026");
-    expect(pesan).toContain("Jam: 14:00");
-    expect(pesan).toContain("Nama: Waxing kaki");
+    expect(pesan).toContain("Tanggal: Minggu, 20 Desember 2026");
+    expect(pesan).toContain("Jam: 14.00 WIB");
+    expect(pesan).toContain("Treatment: Waxing kaki");
     expect(pesan).toContain("Harga promo: Rp91.000 (diskon 30%)");
   });
 
   it("mengirim pesanan barber ke nomor GGS Barber dengan kode GGSXNEMPO", () => {
-    const { t, kelompok } = cari("barber", "Perming");
-    expect(studioKategoriGgs("barber")).toBe("barber");
+    const { t, kelompok } = cari("barber-styling", "Perming");
+    expect(studioKategoriGgs("barber-styling")).toBe("barber");
     const url = waPromoGgsUrl(t, kelompok, "barber", form);
     expect(url.startsWith("https://wa.me/6281333359200?text=")).toBe(true);
     expect(decodeURIComponent(url)).toContain("GGSXNEMPO");
+  });
+
+  it("memisahkan kategori cowok (Barber) dan cewek (Beauty)", () => {
+    expect(kategoriStudioGgs("barber").map((k) => k.id)).toEqual(["barber-cut", "barber-styling"]);
+    expect(kategoriStudioGgs("beauty").map((k) => k.id)).toEqual(["nail", "hair", "colour", "treatment", "massage", "body", "paket-anak"]);
+  });
+
+  it("menyusun pesan WhatsApp dalam urutan baku, satu data per baris", () => {
+    const { t, kelompok } = cari("body", "Waxing kaki");
+    expect(pesanPromoGgs(t, kelompok, "beauty", { nama: "  Sinta  Dewi ", tanggal: "2026-12-20", jam: "14:00", catatan: "Datang\nberdua" })).toBe(
+      [
+        "*RESERVASI GGS BEAUTY*",
+        "Halo GGS Beauty, saya ingin reservasi dengan promo dari Nempo.id.",
+        "",
+        "*Data Pemesan*",
+        "Nama: Sinta Dewi",
+        "Tanggal: Minggu, 20 Desember 2026",
+        "Jam: 14.00 WIB",
+        "Catatan: Datang berdua",
+        "",
+        "*Treatment*",
+        "Treatment: Waxing kaki",
+        "Kategori: Body Treatment",
+        "Harga normal: Rp130.000",
+        "Harga promo: Rp91.000 (diskon 30%)",
+        "",
+        "*Promo*",
+        "Kode promo: GGSXNEMPO",
+        "Sumber: Nempo.id",
+        "",
+        "Mohon konfirmasi jadwal dan cara pembayarannya. Terima kasih.",
+      ].join("\n"),
+    );
   });
 
   it("menyertakan kode promo di pesan Book Now ke studio yang dipilih", () => {
