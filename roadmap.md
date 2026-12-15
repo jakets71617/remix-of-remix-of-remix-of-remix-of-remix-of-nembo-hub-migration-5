@@ -10,7 +10,8 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
-- [ ] 16 Des 2026: Ganti treatment contoh di halaman promo GGS Beauty dengan daftar dan harga asli dari proyek glow-and-go-salon-kit yang ditautkan pemilik.
+- [x] 16 Des 2026: Kartu promo GGS Beauty di beranda (di bawah menu) menautkan ke halaman promo; hilang sendiri setelah promo berakhir.
+- [x] 16 Des 2026: Halaman promo GGS Beauty memakai daftar harga asli GGS (diskon 30% treatment tertentu, 14–31 Des 2026).
 - [x] 16 Des 2026: Halaman promo GGS Beauty (/promo-ggs-beauty): kode GGSXNEMPO, diskon 20%, berlaku sampai 31 Des 2026, tombol pesan WhatsApp. Daftar treatment dan harga masih contoh, menunggu data dari pemilik.
 - [x] 16 Des 2026: Kolom pencarian hanya menampilkan ucapan Natal & Tahun Baru selama musimnya; contoh layanan kembali setelah musim usai.
 - [x] 16 Des 2026: Salju dihaluskan: jatuh lurus dengan ayunan lembut, muncul dan hilang perlahan, lebih pelan.

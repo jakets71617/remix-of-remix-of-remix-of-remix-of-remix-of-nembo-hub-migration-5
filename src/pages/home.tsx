@@ -19,6 +19,7 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
 import { festiveSeason } from "@/lib/festive-season";
+import { GgsPromoCard } from "@/components/ggs-promo-card";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
@@ -986,6 +987,7 @@ export default function Home() {
         {/* ── Categories ── */}
         <section className="home-section-categories">
           <CategoryGrid />
+          <GgsPromoCard />
         </section>
 
         {/* ── Nempo service CTA ── */}

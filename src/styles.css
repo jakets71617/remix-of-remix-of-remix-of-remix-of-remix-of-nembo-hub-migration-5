@@ -3102,6 +3102,25 @@ html, body, #root {
   --ggs-line: oklch(0.91 0.03 355);
   --ggs-wa: oklch(0.6 0.16 150);
 }
+.ggs-home-card {
+  margin-top: 1rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem;
+  padding: .8rem .9rem; border-radius: 1.25rem; color: var(--ggs-paper); text-decoration: none;
+  border: 1px solid color-mix(in oklab, var(--ggs-gold) 55%, transparent);
+  background:
+    radial-gradient(80% 160% at 100% 0%, color-mix(in oklab, var(--ggs-rose) 70%, transparent), transparent 60%),
+    linear-gradient(140deg, var(--ggs-plum), oklch(0.36 0.12 352));
+  box-shadow: 0 16px 30px -22px var(--ggs-plum); transition: transform .15s ease;
+}
+.ggs-home-card:active { transform: scale(.985); }
+.ggs-home-badge { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 9999px; color: var(--ggs-plum); background: var(--ggs-gold); line-height: 1; }
+.ggs-home-badge strong { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.ggs-home-badge small { margin-top: -.5rem; font-size: .55rem; font-weight: 800; letter-spacing: .14em; }
+.ggs-home-body { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.ggs-home-eyebrow { display: inline-flex; align-items: center; gap: .3rem; font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ggs-gold); }
+.ggs-home-title { font-size: .98rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.ggs-home-meta { font-size: .74rem; color: color-mix(in oklab, var(--ggs-paper) 80%, transparent); }
+.ggs-home-meta b { color: var(--ggs-gold); letter-spacing: .06em; }
+.ggs-home-go { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; color: var(--ggs-plum); background: var(--ggs-paper); }
 .ggs-page { min-height: 100vh; background: var(--ggs-blush); color: var(--ggs-ink); padding-bottom: 6rem; }
 .ggs-hero {
   color: var(--ggs-paper);
