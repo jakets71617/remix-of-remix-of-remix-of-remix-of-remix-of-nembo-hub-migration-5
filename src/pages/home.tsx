@@ -400,8 +400,8 @@ export default function Home() {
   useEffect(() => {
     const season = festiveSeason(new Date());
     const greeting = season.active ? `Selamat Natal & Tahun Baru ${season.newYear}` : null;
-    const phrases = [
-      ...(greeting ? [greeting] : []),
+    // Selama musimnya hanya ucapan yang tampil: diketik sekali lalu menetap.
+    const phrases = greeting ? [greeting] : [
       "Event organizer untuk acaramu...",
       "Wedding organizer hari istimewamu...",
       "Konten kreatif untuk brand...",
@@ -423,8 +423,9 @@ export default function Home() {
         setTypedPlaceholder(current.slice(0, charIdx));
         setFestivePlaceholder(current === greeting);
         if (charIdx === current.length) {
+          if (current === greeting) return;
           deleting = true;
-          timeout = setTimeout(tick, current === greeting ? 3200 : 1400);
+          timeout = setTimeout(tick, 1400);
           return;
         }
         timeout = setTimeout(tick, 50);

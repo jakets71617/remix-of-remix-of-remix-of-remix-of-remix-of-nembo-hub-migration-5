@@ -10,6 +10,7 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 16 Des 2026: Kolom pencarian hanya menampilkan ucapan Natal & Tahun Baru selama musimnya; contoh layanan kembali setelah musim usai.
 - [x] 16 Des 2026: Salju dihaluskan: jatuh lurus dengan ayunan lembut, muncul dan hilang perlahan, lebih pelan.
 - [x] 16 Des 2026: Ucapan Natal dipindah ke kolom pencarian beranda (diketik sebagai teks pertama, warna emas); kartu besar dan pita di bawah menu grid dihapus.
 - [x] 16 Des 2026: Migrasi ke proyek baru: kode, media, dan pustaka disalin dari GitHub; halaman utama diuji di pratinjau.
