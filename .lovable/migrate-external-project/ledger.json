@@ -1,0 +1,79 @@
+[
+ {
+  "capability": "code",
+  "source": "github puputi171717/...nembo-hub-migration-5",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "media",
+  "source": "tracked files in src/assets and public",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "none: source database has no tables",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "none: content is embedded in code",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth identities",
+  "source": "none: no user accounts in source",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "storage file bytes",
+  "source": "none: no buckets in source",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "ai (Raksa Bumi waste advice)",
+  "source": "@lovable.dev/ai-gateway",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "key present; live call not exercised (page is behind the Raksa access code)"
+ },
+ {
+  "capability": "public endpoints",
+  "source": "src/routes/api/$.ts, src/routes/api/public/garut-beans-unlock.tsx",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": "none required: LOVABLE_API_KEY is managed; RAKSA_SITE_PASSWORD is read only by a test",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "cutover",
+  "source": "custom domain / old deployment",
+  "outcome": "pending",
+  "status": "pending",
+  "next_action": "owner publishes and points domain"
+ },
+ {
+  "capability": "verification",
+  "source": "build, tests, browser",
+  "outcome": "pending",
+  "status": "verified",
+  "next_action": "none"
+ }
+]
