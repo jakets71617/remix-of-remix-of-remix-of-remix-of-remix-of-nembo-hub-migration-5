@@ -15,15 +15,25 @@ export function FestiveSnow() {
     <div className="festive-snow" aria-hidden="true">
       {FLAKES.map((i) => {
         const big = i % 5 === 0;
-        const style = {
+        // Jatuh (lurus, kecepatan tetap) dan ayunan (halus, bolak-balik) dipisah ke dua elemen
+        // supaya arah serpihan tidak pernah berbelok mendadak.
+        const fall = {
           left: `${(i * 37 + 11) % 100}%`,
-          "--snow-size": `${big ? 14 + (i % 3) * 3 : 4 + (i % 4) * 2}px`,
-          "--snow-drift": `${((i * 13) % 9) * 6 - 24}px`,
-          animationDuration: `${9 + ((i * 7) % 10)}s`,
-          animationDelay: `-${(i * 1.7) % 14}s`,
-          opacity: 0.55 + ((i * 3) % 4) * 0.12,
+          "--snow-opacity": 0.5 + ((i * 3) % 4) * 0.12,
+          animationDuration: `${14 + ((i * 7) % 11)}s`,
+          animationDelay: `-${(i * 2.3) % 24}s`,
         } as CSSProperties;
-        return <span key={i} className={big ? "festive-flake festive-flake-star" : "festive-flake"} style={style}>{big ? "❄" : null}</span>;
+        const sway = {
+          "--snow-size": `${big ? 12 + (i % 3) * 2 : 4 + (i % 4) * 1.5}px`,
+          "--snow-drift": `${10 + ((i * 13) % 5) * 5}px`,
+          animationDuration: `${3.6 + ((i * 5) % 7) * 0.5}s`,
+          animationDelay: `-${(i * 0.9) % 5}s`,
+        } as CSSProperties;
+        return (
+          <span key={i} className="festive-flake" style={fall}>
+            <span className={big ? "festive-flake-body festive-flake-star" : "festive-flake-body"} style={sway}>{big ? "❄" : null}</span>
+          </span>
+        );
       })}
     </div>
   );

@@ -3066,19 +3066,24 @@ html, body, #root {
   --xmas-ice: oklch(0.72 0.09 235);
 }
 .festive-snow { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
-.festive-flake {
-  position: absolute; top: -8vh; width: var(--snow-size); height: var(--snow-size); border-radius: 9999px;
-  background: var(--xmas-snow); box-shadow: 0 0 6px 1px color-mix(in oklab, var(--xmas-ice) 75%, transparent);
-  animation: festive-fall linear infinite; will-change: transform;
+.festive-flake { position: absolute; top: -6vh; opacity: 0; animation: festive-fall linear infinite; will-change: transform, opacity; }
+.festive-flake-body {
+  display: block; width: var(--snow-size); height: var(--snow-size); border-radius: 9999px;
+  background: radial-gradient(circle, var(--xmas-snow) 0%, color-mix(in oklab, var(--xmas-ice) 80%, transparent) 45%, transparent 72%);
+  animation: festive-sway ease-in-out infinite alternate; will-change: transform;
 }
 .festive-flake-star {
-  display: grid; place-items: center; background: none; box-shadow: none; color: var(--xmas-ice);
-  font-size: var(--snow-size); line-height: 1; text-shadow: 0 0 6px var(--xmas-snow);
+  display: grid; place-items: center; background: none; color: color-mix(in oklab, var(--xmas-ice) 85%, var(--xmas-snow));
+  font-size: var(--snow-size); line-height: 1;
 }
 @keyframes festive-fall {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(var(--snow-drift), 58vh, 0) rotate(180deg); }
-  100% { transform: translate3d(calc(var(--snow-drift) * -0.6), 116vh, 0) rotate(360deg); }
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10%, 85% { opacity: var(--snow-opacity); }
+  100% { transform: translate3d(0, 114vh, 0); opacity: 0; }
+}
+@keyframes festive-sway {
+  from { transform: translate3d(calc(var(--snow-drift) * -1), 0, 0) rotate(-18deg); }
+  to { transform: translate3d(var(--snow-drift), 0, 0) rotate(18deg); }
 }
 .home-search-festive::placeholder { color: oklch(0.66 0.13 80); font-weight: 700; letter-spacing: .02em; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
