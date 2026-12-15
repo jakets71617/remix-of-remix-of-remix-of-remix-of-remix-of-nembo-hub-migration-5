@@ -25,6 +25,7 @@ import { Route as MerchandiseRouteImport } from './routes/merchandise'
 import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garut-2026'
 import { Route as PenginapanRouteImport } from './routes/penginapan'
 import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
+import { Route as PromoGgsBeautyRouteImport } from './routes/promo-ggs-beauty'
 import { Route as RaksaBumiRouteImport } from './routes/raksa-bumi'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
 import { Route as SosmedManagementRouteImport } from './routes/sosmed-management'
@@ -154,6 +155,11 @@ const PenginapanRoute = PenginapanRouteImport.update({
 const ProdukCustomRoute = ProdukCustomRouteImport.update({
   id: '/produk-custom',
   path: '/produk-custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromoGgsBeautyRoute = PromoGgsBeautyRouteImport.update({
+  id: '/promo-ggs-beauty',
+  path: '/promo-ggs-beauty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RaksaBumiRoute = RaksaBumiRouteImport.update({
@@ -438,6 +444,7 @@ export interface FileRoutesByFullPath {
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
   '/sosmed-management': typeof SosmedManagementRoute
@@ -506,6 +513,7 @@ export interface FileRoutesByTo {
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
   '/sosmed-management': typeof SosmedManagementRoute
@@ -575,6 +583,7 @@ export interface FileRoutesById {
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
   '/produk-custom': typeof ProdukCustomRoute
+  '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
   '/recruitment': typeof RecruitmentRoute
   '/sosmed-management': typeof SosmedManagementRoute
@@ -645,6 +654,7 @@ export interface FileRouteTypes {
     | '/pasar-seni-garut-2026'
     | '/penginapan'
     | '/produk-custom'
+    | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
     | '/sosmed-management'
@@ -713,6 +723,7 @@ export interface FileRouteTypes {
     | '/pasar-seni-garut-2026'
     | '/penginapan'
     | '/produk-custom'
+    | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
     | '/sosmed-management'
@@ -781,6 +792,7 @@ export interface FileRouteTypes {
     | '/pasar-seni-garut-2026'
     | '/penginapan'
     | '/produk-custom'
+    | '/promo-ggs-beauty'
     | '/raksa-bumi'
     | '/recruitment'
     | '/sosmed-management'
@@ -850,6 +862,7 @@ export interface RootRouteChildren {
   PasarSeniGarut2026Route: typeof PasarSeniGarut2026Route
   PenginapanRoute: typeof PenginapanRoute
   ProdukCustomRoute: typeof ProdukCustomRoute
+  PromoGgsBeautyRoute: typeof PromoGgsBeautyRoute
   RaksaBumiRoute: typeof RaksaBumiRoute
   RecruitmentRoute: typeof RecruitmentRoute
   SosmedManagementRoute: typeof SosmedManagementRoute
@@ -999,6 +1012,13 @@ declare module '@tanstack/react-router' {
       path: '/produk-custom'
       fullPath: '/produk-custom'
       preLoaderRoute: typeof ProdukCustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promo-ggs-beauty': {
+      id: '/promo-ggs-beauty'
+      path: '/promo-ggs-beauty'
+      fullPath: '/promo-ggs-beauty'
+      preLoaderRoute: typeof PromoGgsBeautyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/raksa-bumi': {
@@ -1437,6 +1457,7 @@ const rootRouteChildren: RootRouteChildren = {
   PasarSeniGarut2026Route: PasarSeniGarut2026Route,
   PenginapanRoute: PenginapanRoute,
   ProdukCustomRoute: ProdukCustomRoute,
+  PromoGgsBeautyRoute: PromoGgsBeautyRoute,
   RaksaBumiRoute: RaksaBumiRoute,
   RecruitmentRoute: RecruitmentRoute,
   SosmedManagementRoute: SosmedManagementRoute,

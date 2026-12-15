@@ -3089,3 +3089,72 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .festive-snow { display: none; }
 }
+
+/* ── Promo GGS Beauty ─────────────────────────────────────────────────── */
+:root {
+  --ggs-plum: oklch(0.26 0.08 350);
+  --ggs-rose: oklch(0.55 0.17 358);
+  --ggs-blush: oklch(0.965 0.018 355);
+  --ggs-gold: oklch(0.84 0.11 85);
+  --ggs-ink: oklch(0.25 0.04 350);
+  --ggs-paper: oklch(0.995 0.004 355);
+  --ggs-muted: oklch(0.5 0.035 350);
+  --ggs-line: oklch(0.91 0.03 355);
+  --ggs-wa: oklch(0.6 0.16 150);
+}
+.ggs-page { min-height: 100vh; background: var(--ggs-blush); color: var(--ggs-ink); padding-bottom: 6rem; }
+.ggs-hero {
+  color: var(--ggs-paper);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--ggs-rose) 70%, transparent), transparent 60%),
+    linear-gradient(140deg, var(--ggs-plum), oklch(0.36 0.12 352));
+}
+.ggs-hero-inner { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 2.75rem; }
+.ggs-eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ggs-gold); }
+.ggs-title { margin-top: .9rem; max-width: 40rem; font-size: clamp(1.8rem, 6vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.ggs-title-gold { color: var(--ggs-gold); }
+.ggs-lead { margin-top: .9rem; max-width: 32rem; font-size: .92rem; line-height: 1.6; color: color-mix(in oklab, var(--ggs-paper) 82%, transparent); }
+.ggs-ticket {
+  margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 1.25rem; max-width: 100%;
+  padding: .8rem .8rem .8rem 1.2rem; border-radius: 1rem;
+  border: 1px dashed color-mix(in oklab, var(--ggs-gold) 70%, transparent);
+  background: color-mix(in oklab, var(--ggs-paper) 9%, transparent);
+}
+.ggs-ticket-label { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in oklab, var(--ggs-paper) 65%, transparent); }
+.ggs-ticket-code { margin-top: .1rem; font-size: 1.35rem; font-weight: 800; letter-spacing: .12em; color: var(--ggs-gold); }
+.ggs-copy {
+  display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0; padding: .55rem .9rem; border-radius: .7rem;
+  font-size: .8rem; font-weight: 700; color: var(--ggs-plum); background: var(--ggs-gold); transition: transform .15s ease;
+}
+.ggs-copy:active { transform: scale(.96); }
+.ggs-valid { margin-top: 1rem; display: flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; color: color-mix(in oklab, var(--ggs-paper) 85%, transparent); }
+.ggs-valid[data-aktif="false"] { color: var(--ggs-gold); }
+.ggs-section { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 0; }
+.ggs-h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
+.ggs-grid { margin-top: 1rem; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+.ggs-card {
+  position: relative; display: flex; flex-direction: column; padding: 1.15rem; border-radius: 1.15rem;
+  background: var(--ggs-paper); border: 1px solid var(--ggs-line);
+  box-shadow: 0 14px 30px -24px var(--ggs-plum);
+}
+.ggs-badge { position: absolute; top: 1rem; right: 1rem; padding: .2rem .55rem; border-radius: 9999px; font-size: .7rem; font-weight: 800; color: var(--ggs-paper); background: var(--ggs-rose); }
+.ggs-card-title { padding-right: 3.5rem; font-size: 1.05rem; font-weight: 800; }
+.ggs-card-text { margin-top: .35rem; font-size: .82rem; line-height: 1.5; color: var(--ggs-muted); }
+.ggs-card-time { margin-top: .6rem; display: flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 600; color: var(--ggs-muted); }
+.ggs-price { margin-top: auto; padding-top: 1rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; }
+.ggs-price-old { font-size: .85rem; color: var(--ggs-muted); text-decoration: line-through; }
+.ggs-price-new { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; color: var(--ggs-rose); }
+.ggs-save { font-size: .75rem; font-weight: 700; color: oklch(0.52 0.1 85); }
+.ggs-order {
+  margin-top: .9rem; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; width: 100%;
+  padding: .7rem 1rem; border-radius: .8rem; font-size: .85rem; font-weight: 700;
+  color: var(--ggs-paper); background: var(--ggs-wa); transition: transform .15s ease, filter .15s ease;
+}
+.ggs-order:hover { filter: brightness(1.06); }
+.ggs-order:active { transform: scale(.98); }
+.ggs-order:disabled { background: var(--ggs-line); color: var(--ggs-muted); cursor: not-allowed; filter: none; transform: none; }
+.ggs-steps { margin-top: 1rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.ggs-step { display: flex; gap: .8rem; padding: 1rem; border-radius: 1rem; background: var(--ggs-paper); border: 1px solid var(--ggs-line); }
+.ggs-step-no { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 9999px; font-size: .85rem; font-weight: 800; color: var(--ggs-plum); background: var(--ggs-gold); }
+.ggs-step-title { font-size: .9rem; font-weight: 800; }
+.ggs-step-text { margin-top: .2rem; font-size: .8rem; line-height: 1.5; color: var(--ggs-muted); }
