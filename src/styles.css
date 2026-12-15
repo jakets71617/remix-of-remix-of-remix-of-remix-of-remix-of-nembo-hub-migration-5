@@ -3080,26 +3080,7 @@ html, body, #root {
   50% { transform: translate3d(var(--snow-drift), 58vh, 0) rotate(180deg); }
   100% { transform: translate3d(calc(var(--snow-drift) * -0.6), 116vh, 0) rotate(360deg); }
 }
-.festive-ribbon {
-  display: flex; align-items: center; justify-content: center; gap: .65rem;
-  width: fit-content; max-width: 100%; margin: 1rem auto 0; padding: .5rem 1.1rem;
-  border-radius: 9999px; color: var(--xmas-snow);
-  border: 1px solid color-mix(in oklab, var(--xmas-gold) 55%, transparent);
-  background: linear-gradient(120deg, var(--xmas-night), color-mix(in oklab, var(--xmas-night) 70%, var(--xmas-pine)));
-  box-shadow: 0 10px 24px -16px var(--xmas-night), inset 0 1px 0 color-mix(in oklab, var(--xmas-gold) 30%, transparent);
-}
-.festive-ribbon-star { width: .7rem; height: .7rem; flex-shrink: 0; fill: var(--xmas-gold); animation: festive-twinkle 2.2s ease-in-out infinite; }
-.festive-ribbon-star:last-child { animation-delay: 1.1s; }
-.festive-ribbon-text { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: .6rem; min-width: 0; font-size: .8rem; font-weight: 700; letter-spacing: .02em; line-height: 1.3; text-align: center; }
-.festive-ribbon-from { font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in oklab, var(--xmas-snow) 65%, transparent); }
-.festive-shine {
-  background: linear-gradient(100deg, var(--xmas-gold) 20%, var(--xmas-snow) 45%, var(--xmas-gold) 70%);
-  background-size: 220% 100%; background-clip: text; color: transparent;
-  animation: festive-shine 3.2s linear infinite;
-}
-@keyframes festive-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
-@keyframes festive-shine { to { background-position: -220% 0; } }
+.home-search-festive::placeholder { color: oklch(0.66 0.13 80); font-weight: 700; letter-spacing: .02em; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .festive-snow { display: none; }
-  .festive-ribbon, .festive-ribbon * { animation: none !important; }
 }

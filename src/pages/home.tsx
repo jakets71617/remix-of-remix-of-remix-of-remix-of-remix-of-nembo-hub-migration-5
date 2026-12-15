@@ -18,7 +18,7 @@ import { JeepHomeShowcase } from "@/components/jeep-home-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
-import { FestiveGreeting } from "@/components/festive-greeting";
+import { festiveSeason } from "@/lib/festive-season";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
@@ -294,6 +294,8 @@ export default function Home() {
   const [showCafeModal, setShowCafeModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [typedPlaceholder, setTypedPlaceholder] = useState("");
+  // True while the search field is typing the seasonal greeting, so it can be shown in gold.
+  const [festivePlaceholder, setFestivePlaceholder] = useState(false);
   const [factIdx, setFactIdx] = useState(0);
   const [heroHeight, setHeroHeight] = useState(280);
   const [heroCardWidth, setHeroCardWidth] = useState("56%");
@@ -396,7 +398,10 @@ export default function Home() {
 
   // Typewriter effect for search placeholder
   useEffect(() => {
+    const season = festiveSeason(new Date());
+    const greeting = season.active ? `Selamat Natal & Tahun Baru ${season.newYear}` : null;
     const phrases = [
+      ...(greeting ? [greeting] : []),
       "Event organizer untuk acaramu...",
       "Wedding organizer hari istimewamu...",
       "Konten kreatif untuk brand...",
@@ -416,9 +421,10 @@ export default function Home() {
       if (!deleting) {
         charIdx++;
         setTypedPlaceholder(current.slice(0, charIdx));
+        setFestivePlaceholder(current === greeting);
         if (charIdx === current.length) {
           deleting = true;
-          timeout = setTimeout(tick, 1400);
+          timeout = setTimeout(tick, current === greeting ? 3200 : 1400);
           return;
         }
         timeout = setTimeout(tick, 50);
@@ -930,7 +936,7 @@ export default function Home() {
                 }
               }}
               placeholder={typedPlaceholder || "Cari layanan yang kamu butuhkan..."}
-              className="flex-1 min-w-0 outline-none text-sm text-gray-700 placeholder-gray-400 font-medium bg-transparent py-3 px-1"
+              className={`flex-1 min-w-0 outline-none text-sm text-gray-700 font-medium bg-transparent py-3 px-1 ${festivePlaceholder ? "home-search-festive" : "placeholder-gray-400"}`}
             />
 
             {/* Button: icon-only on mobile, text on md+ */}
@@ -979,7 +985,6 @@ export default function Home() {
         {/* ── Categories ── */}
         <section className="home-section-categories">
           <CategoryGrid />
-          <FestiveGreeting />
         </section>
 
         {/* ── Nempo service CTA ── */}
