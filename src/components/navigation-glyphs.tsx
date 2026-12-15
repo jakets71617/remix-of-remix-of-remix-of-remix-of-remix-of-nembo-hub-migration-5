@@ -101,6 +101,14 @@ export const NavPortfolioIcon = ({ className, style, ...props }: GlyphProps) => 
   </svg>
 );
 
+export const NavOrderIcon = ({ className, style, ...props }: GlyphProps) => (
+  <svg {...glyphProps(className, style)} {...props}>
+    <path d="M5.8 8.4h12.4l-.9 9.8a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8l-.9-9.8Z" fill="currentColor" opacity=".13" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    <path d="M9 8.4V7.2a3 3 0 0 1 6 0v1.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M9.6 13h4.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity=".55" />
+  </svg>
+);
+
 export const NavContactIcon = ({ className, style, ...props }: GlyphProps) => (
   <svg {...glyphProps(className, style)} {...props}>
     <path d="M4.4 6.6A2.2 2.2 0 0 1 6.6 4.4h10.8a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2h-6L7 20.2v-3.9a2.2 2.2 0 0 1-2.6-2.1V6.6Z" fill="currentColor" opacity=".13" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />

@@ -3,7 +3,8 @@ import { ArrowDown, Check, Clock, Copy, Instagram, MessageCircle } from "lucide-
 import ggsBannerImage from "@/assets/home-services/ggs-beauty-promo.webp";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
-import { GgsOrderDialog, type GgsOrderTarget } from "@/components/ggs-order-dialog";
+import { tambahPesananGgs } from "@/hooks/use-ggs-cart";
+import { useLocation } from "@/lib/wouter";
 import {
   GGS_PROMO_BERLAKU_SAMPAI,
   GGS_PROMO_DISKON_PERSEN,
@@ -15,12 +16,13 @@ import {
   hargaPromoGgsTeks,
   promoGgsAktif,
   kategoriStudioGgs,
+  kunciTreatmentGgs,
   type GgsStudioId,
 } from "@/data/ggs-beauty-promo";
 
 const LANGKAH = [
-  { judul: "Pilih treatment", isi: "Tekan tombol pesan pada treatment yang kamu mau." },
-  { judul: "Isi formulir singkat", isi: `Nama, tanggal, dan jam. Kode ${GGS_PROMO_KODE} sudah terisi otomatis.` },
+  { judul: "Pilih treatment", isi: "Tekan tombol pesan, treatment masuk ke halaman Pesanan." },
+  { judul: "Isi formulir di Pesanan", isi: `Nama, tanggal, dan jam. Kode ${GGS_PROMO_KODE} sudah terisi otomatis.` },
   { judul: "Kirim ke WhatsApp GGS", isi: "Treatment salon terkirim ke GGS Beauty, treatment barber ke GGS Barber." },
 ];
 
@@ -29,7 +31,7 @@ export default function PromoGgsBeautyPage() {
   const [tersalin, setTersalin] = useState(false);
   const [studio, setStudio] = useState<GgsStudioId>("beauty");
   const [tab, setTab] = useState("");
-  const [pesanan, setPesanan] = useState<GgsOrderTarget | null>(null);
+  const [, navigate] = useLocation();
   const daftarKategori = kategoriStudioGgs(studio);
   const kategori = daftarKategori.find((k) => k.id === tab) ?? daftarKategori[0];
 
@@ -143,7 +145,10 @@ export default function PromoGgsBeautyPage() {
                         <button
                           type="button"
                           disabled={!aktif}
-                          onClick={() => setPesanan({ treatment: t, kelompok: kel.judul, studio })}
+                          onClick={() => {
+                            tambahPesananGgs(kunciTreatmentGgs(kategori?.id ?? "", kel.judul, t.nama));
+                            navigate("/pesanan");
+                          }}
                           className="ggs-order"
                           aria-label={`Pesan ${t.nama} (${kel.judul})`}
                         >
@@ -188,14 +193,13 @@ export default function PromoGgsBeautyPage() {
           <button
             type="button"
             disabled={!aktif}
-            onClick={() => setPesanan({ studio })}
+            onClick={() => navigate("/pesanan")}
             className="ggs-book"
-            aria-label="Book now, isi formulir reservasi"
+            aria-label="Book now, buka halaman Pesanan"
           >
             <span>Book</span><span>Now!</span>
           </button>
         </section>
-        <GgsOrderDialog target={pesanan} onClose={() => setPesanan(null)} />
       </main>
     </Layout>
   );

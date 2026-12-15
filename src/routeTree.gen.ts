@@ -24,6 +24,7 @@ import { Route as LombaRouteImport } from './routes/lomba'
 import { Route as MerchandiseRouteImport } from './routes/merchandise'
 import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garut-2026'
 import { Route as PenginapanRouteImport } from './routes/penginapan'
+import { Route as PesananRouteImport } from './routes/pesanan'
 import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
 import { Route as PromoGgsBeautyRouteImport } from './routes/promo-ggs-beauty'
 import { Route as RaksaBumiRouteImport } from './routes/raksa-bumi'
@@ -150,6 +151,11 @@ const PasarSeniGarut2026Route = PasarSeniGarut2026RouteImport.update({
 const PenginapanRoute = PenginapanRouteImport.update({
   id: '/penginapan',
   path: '/penginapan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananRoute = PesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdukCustomRoute = ProdukCustomRouteImport.update({
@@ -443,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
+  '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
@@ -512,6 +519,7 @@ export interface FileRoutesByTo {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
+  '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
@@ -582,6 +590,7 @@ export interface FileRoutesById {
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
   '/penginapan': typeof PenginapanRoute
+  '/pesanan': typeof PesananRoute
   '/produk-custom': typeof ProdukCustomRoute
   '/promo-ggs-beauty': typeof PromoGgsBeautyRoute
   '/raksa-bumi': typeof RaksaBumiRoute
@@ -653,6 +662,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/penginapan'
+    | '/pesanan'
     | '/produk-custom'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
@@ -722,6 +732,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/penginapan'
+    | '/pesanan'
     | '/produk-custom'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
@@ -791,6 +802,7 @@ export interface FileRouteTypes {
     | '/merchandise'
     | '/pasar-seni-garut-2026'
     | '/penginapan'
+    | '/pesanan'
     | '/produk-custom'
     | '/promo-ggs-beauty'
     | '/raksa-bumi'
@@ -861,6 +873,7 @@ export interface RootRouteChildren {
   MerchandiseRoute: typeof MerchandiseRoute
   PasarSeniGarut2026Route: typeof PasarSeniGarut2026Route
   PenginapanRoute: typeof PenginapanRoute
+  PesananRoute: typeof PesananRoute
   ProdukCustomRoute: typeof ProdukCustomRoute
   PromoGgsBeautyRoute: typeof PromoGgsBeautyRoute
   RaksaBumiRoute: typeof RaksaBumiRoute
@@ -1005,6 +1018,13 @@ declare module '@tanstack/react-router' {
       path: '/penginapan'
       fullPath: '/penginapan'
       preLoaderRoute: typeof PenginapanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan': {
+      id: '/pesanan'
+      path: '/pesanan'
+      fullPath: '/pesanan'
+      preLoaderRoute: typeof PesananRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produk-custom': {
@@ -1456,6 +1476,7 @@ const rootRouteChildren: RootRouteChildren = {
   MerchandiseRoute: MerchandiseRoute,
   PasarSeniGarut2026Route: PasarSeniGarut2026Route,
   PenginapanRoute: PenginapanRoute,
+  PesananRoute: PesananRoute,
   ProdukCustomRoute: ProdukCustomRoute,
   PromoGgsBeautyRoute: PromoGgsBeautyRoute,
   RaksaBumiRoute: RaksaBumiRoute,

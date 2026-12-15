@@ -2,7 +2,7 @@ import {
   NavContactIcon,
   NavEventIcon,
   NavHomeIcon,
-  NavPortfolioIcon,
+  NavOrderIcon,
   NavRecruitmentIcon,
 } from "@/components/navigation-glyphs";
 
@@ -14,6 +14,6 @@ export const bottomNavItems = [
   { href: "/", icon: NavHomeIcon, label: "Beranda" },
   { href: "/recruitment", icon: NavRecruitmentIcon, label: "Recruitment" },
   { href: "/event", icon: NavEventIcon, label: "Event" },
-  { href: "/portofolio", icon: NavPortfolioIcon, label: "Portofolio" },
+  { href: "/pesanan", icon: NavOrderIcon, label: "Pesanan" },
   { href: "/contact", icon: NavContactIcon, label: "Contact" },
 ];

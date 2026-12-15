@@ -5,11 +5,13 @@ import {
   hargaPromoGgs,
   hargaPromoGgsTeks,
   kategoriStudioGgs,
-  pesanBookGgs,
+  itemPesananGgs,
+  kunciTreatmentGgs,
+  pesanKeranjangGgs,
   pesanPromoGgs,
   promoGgsAktif,
   studioKategoriGgs,
-  waBookGgsUrl,
+  waKeranjangGgsUrl,
   waPromoGgsUrl,
 } from "./ggs-beauty-promo";
 
@@ -102,9 +104,19 @@ describe("promo GGS Beauty", () => {
     );
   });
 
-  it("menyertakan kode promo di pesan Book Now ke studio yang dipilih", () => {
-    expect(pesanBookGgs("barber", { ...form, treatment: "Potong rambut" })).toContain("GGSXNEMPO");
-    expect(waBookGgsUrl("barber", form).startsWith("https://wa.me/6281333359200?text=")).toBe(true);
-    expect(waBookGgsUrl("beauty", form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
+  it("menggabungkan beberapa treatment satu studio dalam satu pesan berkode promo", () => {
+    const items = [cari("body", "Waxing kaki"), cari("nail", "Motif")];
+    const pesan = pesanKeranjangGgs("beauty", items, form);
+    expect(pesan).toContain("*Treatment 1*\nTreatment: Waxing kaki");
+    expect(pesan).toContain("*Treatment 2*\nTreatment: Motif");
+    expect(pesan).toContain("Harga promo: tidak termasuk promo");
+    expect(pesan).toContain("Kode promo: GGSXNEMPO");
+    expect(waKeranjangGgsUrl("beauty", items, form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
+  });
+
+  it("mengenali treatment di halaman Pesanan dan studio tujuannya", () => {
+    expect(itemPesananGgs(kunciTreatmentGgs("barber-styling", "Hair Styling", "Perming"))?.studio).toBe("barber");
+    expect(itemPesananGgs(kunciTreatmentGgs("body", "Body Treatment", "Waxing kaki"))?.studio).toBe("beauty");
+    expect(itemPesananGgs("body|Body Treatment|Tidak ada")).toBeNull();
   });
 });

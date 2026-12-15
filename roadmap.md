@@ -10,6 +10,7 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 16 Des 2026: Halaman Pesanan (/pesanan) menggantikan pop up formulir GGS; menu bawah Portofolio diganti Pesanan.
 - [x] 16 Des 2026: Daftar harga promo GGS dipisah dua tab besar: Cewek (GGS Beauty) dan Cowok (GGS Barber), masing-masing dengan kategorinya.
 - [x] 16 Des 2026: Halaman promo GGS dirapikan di semua ukuran layar; pesan WhatsApp reservasi disusun baku (Data Pemesan, Treatment, Promo).
 - [x] 16 Des 2026: Pesan promo GGS lewat formulir; treatment barber terkirim ke WhatsApp GGS Barber, treatment salon ke GGS Beauty, kode promo ikut otomatis.

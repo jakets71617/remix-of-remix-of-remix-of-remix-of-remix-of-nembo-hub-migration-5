@@ -38,6 +38,7 @@ const PasarSeniGarut2026Page = lazyWithRetry(() => import("@/pages/pasar-seni-ga
 const LombaPage = lazyWithRetry(() => import("@/pages/lomba"));
 const DonasiBibitPage = lazyWithRetry(() => import("@/pages/donasi-bibit"));
 const PromoGgsBeautyPage = lazyWithRetry(() => import("@/pages/promo-ggs-beauty"));
+const PesananPage = lazyWithRetry(() => import("@/pages/pesanan"));
 const ContactPage = lazyWithRetry(() => import("@/pages/contact"));
 const DigitalServicesPage = lazyWithRetry(() => import("@/pages/digital-services"));
 const DigitalSuperAppDemoPage = lazyWithRetry(() => import("@/pages/digital-super-app-demo"));
@@ -159,6 +160,7 @@ function Router() {
       <Route path="/lomba" component={LombaPage} />
       <Route path="/donasi-bibit" component={DonasiBibitPage} />
       <Route path="/promo-ggs-beauty" component={PromoGgsBeautyPage} />
+      <Route path="/pesanan" component={PesananPage} />
       <Route path="/year-book/contoh">
         <Redirect to="/year-book/2026" />
       </Route>

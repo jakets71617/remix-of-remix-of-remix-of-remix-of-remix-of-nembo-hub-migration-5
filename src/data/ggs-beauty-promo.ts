@@ -20,7 +20,7 @@ export const ggsStudio = (id: GgsStudioId) => GGS_STUDIO.find((s) => s.id === id
 export const studioKategoriGgs = (kategoriId: string): GgsStudioId => (kategoriId.startsWith("barber") ? "barber" : "beauty");
 
 /** Isi formulir pesanan; tidak disimpan, hanya dijadikan pesan WhatsApp. */
-export type GgsPesanan = { nama: string; tanggal: string; jam: string; treatment?: string; catatan?: string };
+export type GgsPesanan = { nama: string; tanggal: string; jam: string; catatan?: string };
 
 export type GgsTreatment = {
   nama: string;
@@ -311,49 +311,52 @@ const BAGIAN_PROMO = { judul: "Promo", baris: [`Kode promo: ${GGS_PROMO_KODE}`, 
 const salamGgs = (studio: GgsStudioId) => `Halo GGS ${ggsStudio(studio).nama}, saya ingin reservasi dengan promo dari Nempo.id.`;
 const PENUTUP_GGS = "Mohon konfirmasi jadwal dan cara pembayarannya. Terima kasih.";
 
-export function pesanPromoGgs(t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan): string {
+type GgsBarisPesanan = { t: GgsTreatment; kelompok: string };
+
+const bagianTreatment = (judul: string, { t, kelompok }: GgsBarisPesanan) => {
   const promo = hargaPromoGgsTeks(t);
+  return {
+    judul,
+    baris: [
+      `Treatment: ${t.nama}`,
+      `Kategori: ${kelompok}`,
+      t.ket && `Keterangan: ${t.ket}`,
+      `Harga normal: ${hargaNormalGgs(t)}`,
+      promo ? `Harga promo: ${promo} (diskon ${GGS_PROMO_DISKON_PERSEN}%)` : "Harga promo: tidak termasuk promo",
+    ],
+  };
+};
+
+/** Satu pesan untuk satu studio; beberapa treatment menjadi bagian "Treatment 1", "Treatment 2", dst. */
+export function pesanKeranjangGgs(studio: GgsStudioId, items: GgsBarisPesanan[], f: GgsPesanan): string {
   return susunPesanWa({
     judul: `Reservasi GGS ${ggsStudio(studio).nama}`,
     salam: salamGgs(studio),
     bagian: [
       bagianPemesan(f),
-      {
-        judul: "Treatment",
-        baris: [
-          `Treatment: ${t.nama}`,
-          `Kategori: ${kelompok}`,
-          t.ket && `Keterangan: ${t.ket}`,
-          `Harga normal: ${hargaNormalGgs(t)}`,
-          promo ? `Harga promo: ${promo} (diskon ${GGS_PROMO_DISKON_PERSEN}%)` : "Harga promo: tidak termasuk promo",
-        ],
-      },
+      ...items.map((it, i) => bagianTreatment(items.length > 1 ? `Treatment ${i + 1}` : "Treatment", it)),
       BAGIAN_PROMO,
     ],
     penutup: PENUTUP_GGS,
   });
 }
 
-export function waPromoGgsUrl(t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan): string {
-  return `${ggsStudio(studio).waUrl}?text=${encodeURIComponent(pesanPromoGgs(t, kelompok, studio, f))}`;
+export function waKeranjangGgsUrl(studio: GgsStudioId, items: GgsBarisPesanan[], f: GgsPesanan): string {
+  return `${ggsStudio(studio).waUrl}?text=${encodeURIComponent(pesanKeranjangGgs(studio, items, f))}`;
 }
 
-/** Pesan dari tombol "Book Now": treatment ditulis sendiri, kode tetap ikut. */
-export function pesanBookGgs(studio: GgsStudioId, f: GgsPesanan): string {
-  return susunPesanWa({
-    judul: `Reservasi GGS ${ggsStudio(studio).nama}`,
-    salam: salamGgs(studio),
-    bagian: [
-      bagianPemesan(f),
-      { judul: "Treatment", baris: [`Treatment: ${rapi(f.treatment) || "-"}`, `Studio: GGS ${ggsStudio(studio).nama} (${ggsStudio(studio).sub})`] },
-      BAGIAN_PROMO,
-    ],
-    penutup: PENUTUP_GGS,
-  });
-}
+export const pesanPromoGgs = (t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan) =>
+  pesanKeranjangGgs(studio, [{ t, kelompok }], f);
+export const waPromoGgsUrl = (t: GgsTreatment, kelompok: string, studio: GgsStudioId, f: GgsPesanan) =>
+  waKeranjangGgsUrl(studio, [{ t, kelompok }], f);
 
-export function waBookGgsUrl(studio: GgsStudioId, f: GgsPesanan): string {
-  return `${ggsStudio(studio).waUrl}?text=${encodeURIComponent(pesanBookGgs(studio, f))}`;
+/** Kunci satu treatment di halaman Pesanan: kategori, kelompok, dan nama (nama saja bisa kembar). */
+export const kunciTreatmentGgs = (kategoriId: string, kelompok: string, nama: string) => `${kategoriId}|${kelompok}|${nama}`;
+export type GgsItemPesanan = GgsBarisPesanan & { kunci: string; studio: GgsStudioId };
+export function itemPesananGgs(kunci: string): GgsItemPesanan | null {
+  const [kategoriId, kelompok, nama] = kunci.split("|");
+  const t = GGS_KATEGORI.find((k) => k.id === kategoriId)?.kelompok.find((k) => k.judul === kelompok)?.items.find((i) => i.nama === nama);
+  return t && kategoriId && kelompok ? { kunci, studio: studioKategoriGgs(kategoriId), kelompok, t } : null;
 }
 
 /** Kategori milik satu studio, untuk tab cewek (Beauty) dan cowok (Barber). */

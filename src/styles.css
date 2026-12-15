@@ -3239,7 +3239,6 @@ html, body, #root {
 }
 
 /* Formulir reservasi GGS */
-.ggs-dialog { width: calc(100% - 1.5rem); max-width: 26rem; padding: 1.25rem; border-radius: 1.25rem; border: 2px solid var(--ggs-pink); background: var(--ggs-paper); color: var(--ggs-ink); }
 .ggs-form { display: grid; gap: .8rem; }
 .ggs-form-title { font-size: 1.15rem; font-weight: 800; text-align: left; }
 .ggs-form-desc { font-size: .8rem; line-height: 1.5; text-align: left; color: var(--ggs-muted); }
@@ -3262,3 +3261,18 @@ html, body, #root {
 .ggs-input-kode { font-weight: 800; letter-spacing: .12em; color: var(--ggs-pink); background: var(--ggs-blush); border-style: dashed; border-color: var(--ggs-pink); }
 .ggs-form-submit { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .8rem 1rem; border-radius: 9999px; font-size: .9rem; font-weight: 800; color: var(--ggs-paper); background: var(--ggs-wa); }
 .ggs-form-submit:active { transform: scale(.98); }
+
+/* ── Halaman Pesanan ─────────────────────────────────────────────────── */
+.pesanan-wrap { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.1rem; }
+.pesanan-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+.pesanan-sub { margin-top: .25rem; font-size: .85rem; line-height: 1.5; color: var(--ggs-muted); }
+.pesanan-card { padding: 1.1rem; border-radius: 1.25rem; background: var(--ggs-paper); border: 1px solid var(--ggs-line); box-shadow: 0 14px 30px -24px var(--ggs-black); }
+.pesanan-empty { display: grid; justify-items: center; gap: .6rem; padding: 2.2rem 1.25rem; text-align: center; }
+.pesanan-empty-title { font-size: 1.05rem; font-weight: 800; }
+.pesanan-link { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .7rem 1.2rem; border-radius: 9999px; font-size: .88rem; font-weight: 800; color: var(--ggs-paper); background: var(--ggs-pink); }
+.pesanan-add { justify-self: start; display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 700; color: var(--ggs-pink); }
+.pesanan-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+.ggs-remove { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; color: var(--ggs-muted); border: 1px solid var(--ggs-line); }
+.ggs-remove:hover { color: var(--ggs-pink); border-color: var(--ggs-pink); }
+.pesanan-send { display: grid; gap: .6rem; }
+.pesanan-sent { font-size: .8rem; line-height: 1.5; color: var(--ggs-muted); }
