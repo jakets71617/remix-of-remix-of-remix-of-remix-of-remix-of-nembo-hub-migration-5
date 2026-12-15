@@ -818,7 +818,12 @@ export default function Home() {
                     <div
                       className="absolute inset-0"
                       style={{
-                        background: isActive
+                        // Foto GGS gelap di sisi kiri: beri warna pink supaya kartu tidak tampak kosong saat bergeser ke belakang.
+                        background: isGgs
+                          ? isActive
+                            ? "radial-gradient(90% 120% at 0% 100%, color-mix(in oklab, var(--ggs-pink) 45%, transparent), transparent 62%), linear-gradient(90deg, color-mix(in oklab, var(--ggs-black) 70%, transparent) 0%, transparent 70%)"
+                            : "linear-gradient(90deg, var(--ggs-pink) 0%, color-mix(in oklab, var(--ggs-pink-deep) 85%, transparent) 45%, transparent 95%)"
+                          : isActive
                           ? "linear-gradient(90deg, rgba(7,18,35,.88) 0%, rgba(7,18,35,.56) 36%, rgba(7,18,35,.08) 78%, rgba(7,18,35,.02) 100%), linear-gradient(0deg, rgba(7,18,35,.44) 0%, transparent 42%)"
                           : "linear-gradient(90deg, rgba(7,18,35,.15), transparent 65%)",
                       }}
