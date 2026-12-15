@@ -3,20 +3,248 @@ import { NEMPO_WA_URL } from "@/lib/contact";
 
 /** Promo kerja sama Nempo × GGS Beauty. Browser-safe: tanpa database, pesanan lewat WhatsApp Nempo. */
 export const GGS_PROMO_KODE = "GGSXNEMPO";
-export const GGS_PROMO_DISKON_PERSEN = 20;
+export const GGS_PROMO_DISKON_PERSEN = 30;
 /** Hari terakhir promo (termasuk), dihitung dalam WIB. */
 export const GGS_PROMO_HARI_TERAKHIR = 20261231;
 export const GGS_PROMO_BERLAKU_SAMPAI = "31 Desember 2026";
+export const GGS_PROMO_PERIODE = "14 – 31 Desember 2026";
+export const GGS_PROMO_SYARAT = ["Wajib reservasi dan bayar penuh di muka", "Tidak bisa dadakan"];
 
-export type GgsTreatment = { id: string; nama: string; keterangan: string; durasi: string; hargaNormal: number };
+export type GgsTreatment = {
+  nama: string;
+  /** Keterangan singkat, misalnya durasi atau isi paket. */
+  ket?: string;
+  /** Harga normal; `sampai` diisi bila harganya rentang. */
+  dari: number;
+  sampai?: number;
+  /** Harga "mulai dari" (Start). */
+  mulai?: boolean;
+  /** Ikut promo atau tetap harga normal. */
+  promo: boolean;
+};
+export type GgsKelompok = { judul: string; items: GgsTreatment[] };
+export type GgsKategori = { id: string; label: string; kelompok: GgsKelompok[] };
 
-export const GGS_TREATMENTS: GgsTreatment[] = [
-  { id: "facial-glow", nama: "Facial Glow", keterangan: "Pembersihan wajah, pijat ringan, dan masker supaya kulit tampak segar.", durasi: "60 menit", hargaNormal: 150000 },
-  { id: "nail-art-gel", nama: "Nail Art Gel", keterangan: "Kuteks gel tahan lama dengan desain pilihanmu.", durasi: "75 menit", hargaNormal: 120000 },
-  { id: "eyelash-extension", nama: "Eyelash Extension", keterangan: "Bulu mata lentik natural, tanpa repot maskara.", durasi: "90 menit", hargaNormal: 200000 },
-  { id: "lash-lift", nama: "Lash Lift & Tint", keterangan: "Bulu mata asli dilentikkan dan diberi warna.", durasi: "60 menit", hargaNormal: 130000 },
-  { id: "hair-spa", nama: "Hair Spa Creambath", keterangan: "Perawatan rambut dan pijat kepala yang menenangkan.", durasi: "60 menit", hargaNormal: 100000 },
-  { id: "mani-pedi", nama: "Manicure Pedicure", keterangan: "Perawatan kuku tangan dan kaki sampai rapi dan bersih.", durasi: "75 menit", hargaNormal: 90000 },
+const p = (nama: string, dari: number, sampai?: number): GgsTreatment =>
+  sampai ? { nama, dari, sampai, promo: true } : { nama, dari, promo: true };
+const n = (nama: string, dari: number, sampai?: number, ket?: string): GgsTreatment => ({
+  nama,
+  dari,
+  promo: false,
+  ...(sampai ? { sampai } : {}),
+  ...(ket ? { ket } : {}),
+});
+
+/** Daftar harga GGS Beauty & Barber, promo Nataru 14–31 Des 2026 (harga dalam rupiah). */
+export const GGS_KATEGORI: GgsKategori[] = [
+  {
+    id: "nail",
+    label: "Nail",
+    kelompok: [
+      {
+        judul: "Nail Art & Design",
+        items: [
+          p("Press On Nail", 50000, 100000),
+          p("Kuku asli polos/glitter", 50000),
+          p("Kuku asli cat eye", 100000),
+          p("Kuku asli full cat eye + chrome", 150000),
+          p("Fake nail", 100000),
+          n("Motif", 5000, 10000),
+          p("Kuku palsu full cat eye + chrome", 250000),
+          n("Motif sulit", 10000, 15000),
+          p("Kuku asli kaki", 50000),
+          n("Tambah aksesoris", 2000, 3000),
+          p("Tambah nail 1 jari", 10000),
+          p("Remover nail", 25000),
+        ],
+      },
+    ],
+  },
+  {
+    id: "hair",
+    label: "Hair",
+    kelompok: [
+      {
+        judul: "Haircuts & Styling",
+        items: [
+          n("Cuci rambut", 25000),
+          n("Cuci blow", 50000),
+          n("Cuci catok", 50000),
+          n("Cuci catok/curly rambut sambung", 60000),
+          n("Cuci curly", 55000),
+          n("Curly rambut", 45000),
+          n("Curly rambut sambung", 55000),
+          n("Catok rambut pendek", 40000),
+          n("Catok rambut panjang", 45000),
+          n("Catok rambut sambung", 50000),
+          n("Potong rambut", 50000),
+          n("Potong poni", 20000),
+          n("Potong cuci catok", 85000),
+          n("Potong cuci curly", 90000),
+          n("Potong cuci blow", 85000),
+        ],
+      },
+    ],
+  },
+  {
+    id: "colour",
+    label: "Colour",
+    kelompok: [
+      {
+        judul: "Colouring Full Warna · No Bleaching",
+        items: [p("Pendek", 200000, 250000), p("Sedang", 250000, 450000), p("Panjang", 350000, 600000)],
+      },
+      {
+        judul: "Colouring Full Warna · Bleaching",
+        items: [p("Pendek", 350000, 450000), p("Sedang", 400000, 600000), p("Panjang", 550000, 800000)],
+      },
+      {
+        judul: "Creambath",
+        items: [
+          p("Creambath cultusia", 80000),
+          p("Creambath CBD", 120000),
+          p("Creambath makarizo", 120000),
+          p("Creambath L’Oréal", 150000),
+          p("Creambath L’Oréal warna", 175000),
+        ],
+      },
+    ],
+  },
+  {
+    id: "treatment",
+    label: "Treatment",
+    kelompok: [
+      {
+        judul: "Hair Treatment",
+        items: [
+          p("Masker ketombe", 150000),
+          p("Treatment ketombe", 250000),
+          p("Treatment kutu anak (1–5 th) + catok", 175000),
+          p("Treatment kutu dewasa + catok", 200000),
+          p("Treatment rambut bercabang", 100000),
+        ],
+      },
+      {
+        judul: "Keratin Treatment",
+        items: [p("Pendek (tipis – tebal)", 550000), p("Sedang (tipis – tebal)", 650000, 700000), p("Panjang", 600000, 800000)],
+      },
+      {
+        judul: "Keratin Smoothing",
+        items: [p("Pendek", 350000), p("Sedang", 450000, 550000), p("Panjang", 600000, 800000)],
+      },
+      {
+        judul: "Colouring Highlight",
+        items: [p("Pendek", 350000), p("Sedang", 450000, 700000), p("Panjang", 650000, 1000000)],
+      },
+    ],
+  },
+  {
+    id: "massage",
+    label: "Massage",
+    kelompok: [
+      {
+        judul: "Massage Service",
+        items: [
+          p("Full body massage 60 menit", 90000),
+          p("Full body massage 90 menit", 120000),
+          p("Reflexion 60 menit", 95000),
+          { nama: "Pijat urut tradisional khusus pria", dari: 100000, mulai: true, promo: true },
+        ],
+      },
+      { judul: "Face Treatment", items: [p("Totok wajah + masker 45 menit", 65000)] },
+      { judul: "MeniPedi", items: [p("MeniPedi", 120000), p("Menicure", 70000), p("Pedicure", 80000)] },
+    ],
+  },
+  {
+    id: "body",
+    label: "Body",
+    kelompok: [
+      {
+        judul: "Body Treatment",
+        items: [
+          p("Ratus", 50000),
+          p("Waxing ketiak", 50000),
+          p("Masker ketiak", 30000),
+          p("Waxing tangan", 85000),
+          p("Waxing kaki", 130000),
+          p("Waxing tangan + kaki", 190000),
+          p("Waxing ketiak + tangan + kaki", 230000),
+          p("Bekam full body", 140000),
+          p("Bekam punggung", 75000),
+          p("Bekam tangan", 50000),
+          p("Bekam kaki", 50000),
+          p("Lulur scrub badan", 80000),
+          p("Masker badan", 60000),
+          p("Lulur + masker", 120000),
+        ],
+      },
+    ],
+  },
+  {
+    id: "paket-anak",
+    label: "Paket & Anak",
+    kelompok: [
+      {
+        judul: "Bundling Package",
+        items: [
+          n("Body massage + reflexy", 140000, undefined, "90 menit"),
+          n("Body massage + kerok", 145000, undefined, "90 menit"),
+          n("Body massage + scrub + masker badan", 180000, undefined, "120 menit"),
+          n("Body massage + totok wajah", 155000, undefined, "90 menit"),
+          n("Body massage + reflexy + scrub", 200000, undefined, "120 menit"),
+          n("Body massage + reflexy + totok wajah", 200000, undefined, "120 menit"),
+          n("Body massage + reflexy + kerok", 195000, undefined, "120 menit"),
+          n("Body massage + bekam", 170000),
+        ],
+      },
+      {
+        judul: "Khusus Treatment Anak",
+        items: [n("Potong rambut", 70000), p("Nail art", 50000), p("Creambath", 80000), p("Treatment kutu (1–5 tahun)", 175000)],
+      },
+    ],
+  },
+  {
+    id: "barber",
+    label: "Barber",
+    kelompok: [
+      {
+        judul: "Hair Cut",
+        items: [n("Anak & Pelajar", 25000), n("Dewasa (only cut)", 35000), n("Botak Licin", 40000), n("Panjang Gondrong", 40000)],
+      },
+      {
+        judul: "Addition",
+        items: [
+          n("Keramas", 10000),
+          n("Potong Kumis", 10000),
+          n("Potong Jenggot", 10000),
+          n("Pijat Kepala", 25000, undefined, "15 menit"),
+          n("Masker / Facial & Pijat Muka", 30000, undefined, "15 menit"),
+          n("Pijat Kepala Muka Facial Bahu", 50000, undefined, "30 menit"),
+          n("Creambath Pijat Kepala Bahu", 75000, undefined, "30 menit"),
+        ],
+      },
+      {
+        judul: "Hair Styling",
+        items: [
+          p("Perming", 250000),
+          p("Keratin Smoothing", 300000),
+          p("Colouring No Bleaching", 300000),
+          p("Colouring Bleaching", 350000),
+          p("Highlight No Bleaching", 250000),
+          p("Highlight Bleaching", 300000),
+        ],
+      },
+      {
+        judul: "Paket Ekonomis",
+        items: [
+          n("Paket G (Ganteng)", 45000, undefined, "Potong + Pijat Bahu · 15 menit"),
+          n("Paket GP (Ganteng Pisan)", 50000, undefined, "Potong + Pijat Kepala Bahu + Keramas · 15 menit"),
+          n("Paket GPS (Ganteng Pisan Sob)", 100000, undefined, "Potong + Creambath Pijat Kepala Bahu + Tonik · 30 menit"),
+          n("Paket GPSS (Ganteng Pisan Sob Sob)", 75000, undefined, "Potong + Keramas Tonik + Pijat Kepala Muka + Facial · 30 menit"),
+        ],
+      },
+    ],
+  },
 ];
 
 export const ggsRupiah = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
@@ -25,6 +253,16 @@ export function hargaPromoGgs(hargaNormal: number): number {
   return Math.round((hargaNormal * (100 - GGS_PROMO_DISKON_PERSEN)) / 100);
 }
 
+function tulisHarga(t: GgsTreatment, hitung: (n: number) => number): string {
+  const dari = ggsRupiah(hitung(t.dari));
+  if (t.mulai) return `Mulai ${dari}`;
+  return t.sampai ? `${dari} – ${ggsRupiah(hitung(t.sampai))}` : dari;
+}
+
+export const hargaNormalGgs = (t: GgsTreatment) => tulisHarga(t, (n) => n);
+/** Harga promo sebagai teks; `null` bila treatment tidak ikut promo. */
+export const hargaPromoGgsTeks = (t: GgsTreatment) => (t.promo ? tulisHarga(t, hargaPromoGgs) : null);
+
 /** Promo berlaku sampai akhir hari terakhir menurut WIB, supaya server dan browser sepakat. */
 export function promoGgsAktif(now: Date): boolean {
   const wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
@@ -32,17 +270,20 @@ export function promoGgsAktif(now: Date): boolean {
   return tanggal <= GGS_PROMO_HARI_TERAKHIR;
 }
 
-export function pesanPromoGgs(t: GgsTreatment): string {
+export function pesanPromoGgs(t: GgsTreatment, kelompok: string): string {
+  const promo = hargaPromoGgsTeks(t);
   return susunPesanWa({
     judul: "Pesan Treatment GGS Beauty",
-    salam: "Halo Nempo, saya ingin pesan treatment GGS Beauty dengan promo Nempo.",
+    salam: "Halo Nempo, saya ingin pesan treatment GGS Beauty lewat Nempo.",
     bagian: [
       {
         judul: "Treatment",
         baris: [
           `Nama: ${t.nama}`,
-          `Harga normal: ${ggsRupiah(t.hargaNormal)}`,
-          `Harga promo: ${ggsRupiah(hargaPromoGgs(t.hargaNormal))} (diskon ${GGS_PROMO_DISKON_PERSEN}%)`,
+          `Kategori: ${kelompok}`,
+          t.ket && `Keterangan: ${t.ket}`,
+          `Harga normal: ${hargaNormalGgs(t)}`,
+          promo ? `Harga promo: ${promo} (diskon ${GGS_PROMO_DISKON_PERSEN}%)` : "Promo: tidak termasuk promo",
         ],
       },
       { judul: "Kode promo", baris: [GGS_PROMO_KODE] },
@@ -51,6 +292,6 @@ export function pesanPromoGgs(t: GgsTreatment): string {
   });
 }
 
-export function waPromoGgsUrl(t: GgsTreatment): string {
-  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanPromoGgs(t))}`;
+export function waPromoGgsUrl(t: GgsTreatment, kelompok: string): string {
+  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesanPromoGgs(t, kelompok))}`;
 }
