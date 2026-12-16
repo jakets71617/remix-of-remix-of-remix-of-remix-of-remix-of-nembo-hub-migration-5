@@ -3271,6 +3271,19 @@ html, body, #root {
 .pesanan-empty-title { font-size: 1.05rem; font-weight: 800; }
 .pesanan-link { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .7rem 1.2rem; border-radius: 9999px; font-size: .88rem; font-weight: 800; color: var(--ggs-paper); background: var(--ggs-pink); }
 .pesanan-add { justify-self: start; display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 700; color: var(--ggs-pink); }
+.pesanan-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.pesanan-clear { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--ggs-muted); }
+.pesanan-clear:hover { color: var(--ggs-pink); }
+.pesanan-h2 { font-size: 1.05rem; font-weight: 800; }
+.pesanan-history { display: grid; gap: .6rem; margin-top: .5rem; }
+.pesanan-history-list { display: grid; gap: .6rem; }
+.pesanan-history-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .75rem; padding: .9rem 1rem; }
+.pesanan-history-items { margin-top: .45rem; display: grid; gap: .15rem; font-size: .82rem; line-height: 1.45; }
+.pesanan-history-items span { color: var(--ggs-pink); font-weight: 700; white-space: nowrap; }
+.pesanan-picker { min-width: 0; }
+.pesanan-picker .ggs-studio-switch { margin-top: 0; max-width: none; }
+.pesanan-picker .ggs-groups { grid-template-columns: minmax(0, 1fr); }
+.ggs-pick[aria-pressed="true"] { color: var(--ggs-pink); background: var(--ggs-paper); box-shadow: inset 0 0 0 1.5px var(--ggs-pink); }
 .pesanan-row { grid-template-columns: minmax(0, 1fr) auto auto; }
 .ggs-remove { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; color: var(--ggs-muted); border: 1px solid var(--ggs-line); }
 .ggs-remove:hover { color: var(--ggs-pink); border-color: var(--ggs-pink); }

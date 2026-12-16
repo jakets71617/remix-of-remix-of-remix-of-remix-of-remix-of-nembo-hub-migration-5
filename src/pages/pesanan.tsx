@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { MessageCircle, Plus, X } from "lucide-react";
+import { ChevronUp, MessageCircle, Plus, Trash2, X } from "lucide-react";
+import { GgsTreatmentPicker } from "@/components/ggs-treatment-picker";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
-import { Link } from "@/lib/wouter";
-import { hapusPesananGgs, usePesananGgs } from "@/hooks/use-ggs-cart";
+import { catatRiwayatGgs, hapusPesananGgs, hapusRiwayatGgs, usePesananGgs, useRiwayatGgs } from "@/hooks/use-ggs-cart";
 import {
   GGS_PROMO_BERLAKU_SAMPAI,
   GGS_PROMO_KODE,
@@ -11,6 +11,8 @@ import {
   hargaNormalGgs,
   hargaPromoGgsTeks,
   itemPesananGgs,
+  jamGgs,
+  tanggalGgs,
   promoGgsAktif,
   waKeranjangGgsUrl,
   type GgsItemPesanan,
@@ -19,12 +21,16 @@ import {
 
 export default function PesananPage() {
   const aktif = promoGgsAktif(new Date());
-  const items = usePesananGgs().map(itemPesananGgs).filter((x): x is GgsItemPesanan => x !== null);
+  const kunciDipilih = usePesananGgs();
+  const riwayat = useRiwayatGgs();
+  const [pilih, setPilih] = useState(false);
+  const items = kunciDipilih.map(itemPesananGgs).filter((x): x is GgsItemPesanan => x !== null);
   const [nama, setNama] = useState("");
   const [tanggal, setTanggal] = useState("");
   const [jam, setJam] = useState("");
   const [catatan, setCatatan] = useState("");
   const [terkirim, setTerkirim] = useState<string | null>(null);
+  const ada = items.length > 0;
   const perStudio = GGS_STUDIO.map((studio) => ({ studio, items: items.filter((i) => i.studio === studio.id) })).filter((g) => g.items.length > 0);
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp studio dari klik ini.
@@ -35,6 +41,15 @@ export default function PesananPage() {
     const grup = perStudio.find((g) => g.studio.id === studioId);
     if (!grup) return;
     window.open(waKeranjangGgsUrl(grup.studio.id, grup.items, { nama, tanggal, jam, catatan }), "_blank", "noopener,noreferrer");
+    catatRiwayatGgs({
+      id: String(Date.now()),
+      waktu: new Date().toISOString(),
+      studio: grup.studio.nama,
+      nama: nama.trim(),
+      tanggal,
+      jam,
+      items: grup.items.map((i) => ({ nama: i.t.nama, kelompok: i.kelompok, harga: hargaPromoGgsTeks(i.t) ?? hargaNormalGgs(i.t) })),
+    });
     hapusPesananGgs(grup.items.map((i) => i.kunci));
     setTerkirim(grup.studio.nama);
   };
@@ -59,16 +74,9 @@ export default function PesananPage() {
             </p>
           )}
 
-          {perStudio.length === 0 ? (
-            <div className="pesanan-card pesanan-empty">
-              <p className="pesanan-empty-title">Belum ada pesanan</p>
-              <p className="pesanan-sub">
-                {aktif ? "Pilih treatment dari promo GGS Beauty dan Barber, nanti muncul di sini." : `Promo GGS sudah berakhir pada ${GGS_PROMO_BERLAKU_SAMPAI}.`}
-              </p>
-              {aktif && <Link href="/promo-ggs-beauty" className="pesanan-link">Pilih treatment</Link>}
-            </div>
-          ) : (
-            <form onSubmit={kirim} className="ggs-form">
+          <form onSubmit={kirim} className="ggs-form">
+            {ada ? (
+              <>
               {perStudio.map(({ studio, items: daftar }) => (
                 <section key={studio.id} className="ggs-group" aria-label={`Pesanan GGS ${studio.nama}`}>
                   <h2 className="ggs-group-title">GGS {studio.nama} · {studio.untuk}</h2>
@@ -97,10 +105,29 @@ export default function PesananPage() {
                   </ul>
                 </section>
               ))}
-              <Link href="/promo-ggs-beauty" className="pesanan-add">
-                <Plus className="h-4 w-4" aria-hidden="true" />Tambah treatment
-              </Link>
-
+              <div className="pesanan-actions">
+              {aktif && (
+                <button type="button" onClick={() => setPilih((v) => !v)} aria-expanded={pilih} className="pesanan-add">
+                  {pilih ? <ChevronUp className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
+                  {pilih ? "Tutup daftar treatment" : "Tambah treatment"}
+                </button>
+              )}
+                <button type="button" onClick={() => hapusPesananGgs(items.map((i) => i.kunci))} className="pesanan-clear">
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />Hapus semua
+                </button>
+              </div>
+              </>
+            ) : (
+              <div className="pesanan-card pesanan-empty">
+                <p className="pesanan-empty-title">Belum ada pesanan</p>
+                <p className="pesanan-sub">
+                  {aktif ? "Pilih treatment GGS Beauty dan Barber di bawah ini, langsung masuk ke pesanan." : `Promo GGS sudah berakhir pada ${GGS_PROMO_BERLAKU_SAMPAI}.`}
+                </p>
+              </div>
+            )}
+            {aktif && (pilih || !ada) && <GgsTreatmentPicker dipilih={kunciDipilih} onTambah={() => setPilih(true)} />}
+            {ada && (
+              <>
               <div className="pesanan-card ggs-form">
                 <label className="ggs-field">
                   <span className="ggs-form-label">Nama</span>
@@ -135,7 +162,38 @@ export default function PesananPage() {
                 ))}
                 {perStudio.length > 1 && <p className="pesanan-sent">Treatment cewek dan cowok dikirim ke nomor studio masing-masing, jadi ada dua tombol kirim.</p>}
               </div>
-            </form>
+              </>
+            )}
+          </form>
+
+          {riwayat.length > 0 && (
+            <section className="pesanan-history" aria-labelledby="pesanan-riwayat">
+              <div className="pesanan-actions">
+                <h2 id="pesanan-riwayat" className="pesanan-h2">Riwayat pesanan</h2>
+                <button type="button" onClick={() => hapusRiwayatGgs()} className="pesanan-clear">
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />Hapus riwayat
+                </button>
+              </div>
+              <p className="pesanan-sub">Tersimpan di browser ini saja, sampai kamu menghapusnya atau membersihkan data browser.</p>
+              <ul className="pesanan-history-list">
+                {riwayat.map((r) => (
+                  <li key={r.id} className="pesanan-card pesanan-history-item">
+                    <div className="min-w-0">
+                      <p className="ggs-row-name">GGS {r.studio} · {tanggalGgs(r.tanggal)}, {jamGgs(r.jam)}</p>
+                      <p className="ggs-row-note">Atas nama {r.nama}</p>
+                      <ul className="pesanan-history-items">
+                        {r.items.map((it) => (
+                          <li key={`${it.kelompok}|${it.nama}`}>{it.nama} <span>· {it.harga}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                    <button type="button" onClick={() => hapusRiwayatGgs(r.id)} className="ggs-remove" aria-label={`Hapus riwayat GGS ${r.studio} ${tanggalGgs(r.tanggal)}`}>
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
       </main>

@@ -196,3 +196,6 @@
 - [x] Pilihan wilayah: Bandung satu pilihan; hanya wilayah yang dibuka (Bandung, Garut, Tasikmalaya, Bogor) bisa dipilih, sisanya tampil sebagai belum dibuka.
 - [x] Nama "Nempo + wilayah" berganti halus (saling melebur) di bagian atas semua halaman.
 - [x] Halaman recruitment dipercantik: banner ungu–merah muda dengan wilayah yang dibuka, kartu manfaat dua kolom, formulir tanpa bingkai ganda.
+- [x] Halaman Pesanan: tambah treatment di tempat dan hapus pesanan (satu per satu / semua)
+- [x] Halaman Pesanan: pesanan dan riwayat pesanan terkirim tetap tersimpan di browser yang sama sampai dibersihkan
+- [x] Banner utama beranda: hapus teks kecil di bawah Instagram (mis. "Nempo × GGS Beauty", "Pendaftaran dibuka")

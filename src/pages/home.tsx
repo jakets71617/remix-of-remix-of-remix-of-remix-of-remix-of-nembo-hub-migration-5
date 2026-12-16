@@ -848,20 +848,6 @@ export default function Home() {
                     </a>
                   </div>
                   <div className="max-w-[480px]">
-                    {isWelcomeVideo ? (
-                      <p className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-white ring-1 ring-white/25 backdrop-blur-sm md:text-[11px]">
-                        <span className="relative flex h-2 w-2" aria-hidden="true">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7dffb0] opacity-70 motion-reduce:animate-none" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ade80]" />
-                        </span>
-                        {copy.place}
-                      </p>
-                    ) : (
-                      <p className="mb-2 flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold text-white/75">
-                        <span className={`h-1.5 w-1.5 rounded-full ${isGgs ? "bg-(--ggs-pink)" : "bg-[#ffc300]"}`} aria-hidden="true" />
-                        {copy.place}
-                      </p>
-                    )}
                     <h2 className="max-w-[440px] text-balance text-[20px] min-[400px]:text-[22px] md:text-[26px] lg:text-[36px] font-black leading-[1.06] tracking-[-0.045em] text-white">
                       {copy.title}
                     </h2>
