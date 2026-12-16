@@ -100,7 +100,8 @@ describe("promo GGS Beauty", () => {
         "Jumlah treatment: 1",
         "Total harga normal: Rp130.000",
         "Hemat: Rp39.000",
-        "Total bayar: Rp91.000",
+        "Perkiraan total bayar: Rp91.000",
+        "Catatan: Total di atas masih perkiraan. Total akhir akan disesuaikan dan dikonfirmasi oleh admin kasir GGS sebelum pembayaran.",
         "",
         "*Promo*",
         "Kode promo: GGSXNEMPO",
@@ -111,7 +112,7 @@ describe("promo GGS Beauty", () => {
         "No. Rekening: 1483026009",
         "Atas Nama: IMEL AMELIA",
         "",
-        "Mohon konfirmasi jadwalnya, bukti transfer saya kirim setelah itu. Terima kasih.",
+        "Mohon konfirmasi jadwal dan total akhirnya. Bukti transfer saya kirim setelah dikonfirmasi. Terima kasih.",
       ].join("\n"),
     );
   });

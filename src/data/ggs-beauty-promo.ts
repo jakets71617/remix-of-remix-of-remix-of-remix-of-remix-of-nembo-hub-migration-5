@@ -309,7 +309,11 @@ const bagianPemesan = (f: GgsPesanan) => ({
 });
 const BAGIAN_PROMO = { judul: "Promo", baris: [`Kode promo: ${GGS_PROMO_KODE}`, `Sumber: Nempo.id`] };
 const salamGgs = (studio: GgsStudioId) => `Halo GGS ${ggsStudio(studio).nama}, saya ingin reservasi dengan promo dari Nempo.id.`;
-const PENUTUP_GGS = "Mohon konfirmasi jadwalnya, bukti transfer saya kirim setelah itu. Terima kasih.";
+const PENUTUP_GGS = "Mohon konfirmasi jadwal dan total akhirnya. Bukti transfer saya kirim setelah dikonfirmasi. Terima kasih.";
+
+/** Total di situs hanya perkiraan; angka akhir ditetapkan kasir studio. */
+export const GGS_CATATAN_TOTAL =
+  "Total di atas masih perkiraan. Total akhir akan disesuaikan dan dikonfirmasi oleh admin kasir GGS sebelum pembayaran.";
 
 /** Rekening tujuan pembayaran pesanan GGS; ikut tertulis di pesan WhatsApp. */
 export const GGS_REKENING = { bank: "BCA", nomor: "1483026009", atasNama: "IMEL AMELIA" };
@@ -363,7 +367,7 @@ const bagianTotal = (items: GgsBarisPesanan[]) => {
   const total = totalGgs(items);
   return {
     judul: "Total",
-    baris: [`Jumlah treatment: ${items.length}`, `Total harga normal: ${total.normal}`, total.hemat && `Hemat: ${total.hemat}`, `Total bayar: ${total.bayar}`],
+    baris: [`Jumlah treatment: ${items.length}`, `Total harga normal: ${total.normal}`, total.hemat && `Hemat: ${total.hemat}`, `Perkiraan total bayar: ${total.bayar}`, `Catatan: ${GGS_CATATAN_TOTAL}`],
   };
 };
 

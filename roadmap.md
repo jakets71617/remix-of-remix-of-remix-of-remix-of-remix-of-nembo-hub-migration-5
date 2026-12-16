@@ -200,3 +200,4 @@
 - [x] Halaman Pesanan: pesanan dan riwayat pesanan terkirim tetap tersimpan di browser yang sama sampai dibersihkan
 - [x] Banner utama beranda: hapus teks kecil di bawah Instagram (mis. "Nempo × GGS Beauty", "Pendaftaran dibuka")
 - [x] Halaman Pesanan: ringkasan total seperti checkout + rekening BCA (1483026009 a.n. IMEL AMELIA) di halaman dan pesan WhatsApp
+- [x] Halaman Pesanan: catatan bahwa total harga disesuaikan dan dikonfirmasi admin kasir (halaman + pesan WhatsApp)

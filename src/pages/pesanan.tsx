@@ -6,6 +6,7 @@ import { SEO } from "@/components/seo";
 import { catatRiwayatGgs, hapusPesananGgs, hapusRiwayatGgs, usePesananGgs, useRiwayatGgs } from "@/hooks/use-ggs-cart";
 import {
   GGS_PROMO_BERLAKU_SAMPAI,
+  GGS_CATATAN_TOTAL,
   GGS_PROMO_KODE,
   GGS_REKENING,
   totalGgs,
@@ -93,7 +94,7 @@ export default function PesananPage() {
           {terkirim && (
             <>
               <p className="pesanan-card pesanan-sent" role="status">
-                Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio, lalu transfer ke rekening di bawah ini. Nomor rekeningnya juga sudah tertulis di pesan WhatsApp.
+                Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio. Setelah admin kasir mengonfirmasi jadwal dan total akhirnya, transfer ke rekening di bawah ini. Nomor rekening juga sudah tertulis di pesan WhatsApp.
               </p>
               {!ada && rekening}
             </>
@@ -198,10 +199,11 @@ export default function PesananPage() {
                     </div>
                   )}
                   <div className="pesanan-sum-row pesanan-sum-total">
-                    <dt>Total bayar</dt>
+                    <dt>Perkiraan total</dt>
                     <dd>{total.bayar}</dd>
                   </div>
                 </dl>
+                <p className="pesanan-note">{GGS_CATATAN_TOTAL}</p>
               </section>
               {rekening}
 
@@ -238,7 +240,7 @@ export default function PesananPage() {
                           <li key={`${it.kelompok}|${it.nama}`}>{it.nama} <span>· {it.harga}</span></li>
                         ))}
                       </ul>
-                      {r.total && <p className="pesanan-history-total">Total bayar <span>{r.total}</span></p>}
+                      {r.total && <p className="pesanan-history-total">Perkiraan total <span>{r.total}</span></p>}
                     </div>
                     <button type="button" onClick={() => hapusRiwayatGgs(r.id)} className="ggs-remove" aria-label={`Hapus riwayat GGS ${r.studio} ${tanggalGgs(r.tanggal)}`}>
                       <X className="h-4 w-4" aria-hidden="true" />
