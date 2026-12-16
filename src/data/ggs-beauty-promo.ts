@@ -338,36 +338,27 @@ const bagianTreatment = (judul: string, { t, kelompok }: GgsBarisPesanan) => {
   };
 };
 
-const rentang = (dari: number, sampai: number, mulai: boolean) =>
-  mulai ? `Mulai ${ggsRupiah(dari)}` : sampai > dari ? `${ggsRupiah(dari)} – ${ggsRupiah(sampai)}` : ggsRupiah(dari);
+/** Tulisan pengganti total bila ada treatment berharga rentang atau "mulai dari". */
+export const GGS_TOTAL_OLEH_ADMIN = "Harga akan ditotalkan oleh admin kasir GGS.";
 
 /**
- * Jumlah harga pesanan. Treatment berharga rentang membuat totalnya ikut rentang,
- * dan harga "mulai dari" membuat totalnya "Mulai ...", supaya tidak menjanjikan angka pasti.
+ * Jumlah harga pesanan, atau `null` bila ada treatment berharga rentang atau
+ * "mulai dari": angka pastinya baru diketahui kasir, jadi tidak ada total yang ditampilkan.
  */
-export function totalGgs(items: { t: GgsTreatment }[]): { normal: string; hemat: string | null; bayar: string } {
-  const bayar = (n: number, t: GgsTreatment) => (t.promo ? hargaPromoGgs(n) : n);
-  let nDari = 0, nSampai = 0, bDari = 0, bSampai = 0;
-  for (const { t } of items) {
-    const atas = t.sampai ?? t.dari;
-    nDari += t.dari;
-    nSampai += atas;
-    bDari += bayar(t.dari, t);
-    bSampai += bayar(atas, t);
-  }
-  const mulai = items.some(({ t }) => t.mulai);
-  return {
-    normal: rentang(nDari, nSampai, mulai),
-    hemat: nDari > bDari ? rentang(nDari - bDari, nSampai - bSampai, mulai) : null,
-    bayar: rentang(bDari, bSampai, mulai),
-  };
+export function totalGgs(items: { t: GgsTreatment }[]): { normal: string; hemat: string | null; bayar: string } | null {
+  if (items.some(({ t }) => t.sampai || t.mulai)) return null;
+  const normal = items.reduce((n, { t }) => n + t.dari, 0);
+  const bayar = items.reduce((n, { t }) => n + (t.promo ? hargaPromoGgs(t.dari) : t.dari), 0);
+  return { normal: ggsRupiah(normal), hemat: normal > bayar ? ggsRupiah(normal - bayar) : null, bayar: ggsRupiah(bayar) };
 }
 
 const bagianTotal = (items: GgsBarisPesanan[]) => {
   const total = totalGgs(items);
   return {
     judul: "Total",
-    baris: [`Jumlah treatment: ${items.length}`, `Total harga normal: ${total.normal}`, total.hemat && `Hemat: ${total.hemat}`, `Perkiraan total bayar: ${total.bayar}`, `Catatan: ${GGS_CATATAN_TOTAL}`],
+    baris: total
+      ? [`Jumlah treatment: ${items.length}`, `Total harga normal: ${total.normal}`, total.hemat && `Hemat: ${total.hemat}`, `Perkiraan total bayar: ${total.bayar}`, `Catatan: ${GGS_CATATAN_TOTAL}`]
+      : [`Jumlah treatment: ${items.length}`, `Total: ${GGS_TOTAL_OLEH_ADMIN}`],
   };
 };
 

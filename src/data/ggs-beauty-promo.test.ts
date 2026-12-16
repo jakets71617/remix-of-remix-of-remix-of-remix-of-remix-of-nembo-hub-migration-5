@@ -130,13 +130,14 @@ describe("promo GGS Beauty", () => {
   it("menjumlahkan total pesanan: promo 30% untuk yang ikut promo, harga normal untuk yang tidak", () => {
     // Waxing kaki 130.000 -> 91.000 (promo), Potong rambut 50.000 (tidak promo)
     expect(totalGgs([cari("body", "Waxing kaki"), cari("hair", "Potong rambut")])).toEqual({ normal: "Rp180.000", hemat: "Rp39.000", bayar: "Rp141.000" });
-    // Press On Nail 50.000-100.000 -> 35.000-70.000: total ikut rentang
-    expect(totalGgs([cari("body", "Waxing kaki"), cari("nail", "Press On Nail")])).toEqual({
-      normal: "Rp180.000 – Rp230.000",
-      hemat: "Rp54.000 – Rp69.000",
-      bayar: "Rp126.000 – Rp161.000",
-    });
-    expect(totalGgs([cari("hair", "Potong rambut")]).hemat).toBeNull();
+    // Press On Nail berharga rentang: tidak ada total, admin yang menjumlahkan
+    const rentang = [cari("body", "Waxing kaki"), cari("nail", "Press On Nail")];
+    expect(totalGgs(rentang)).toBeNull();
+    expect(totalGgs([cari("massage", "Pijat urut tradisional khusus pria")])).toBeNull();
+    const pesan = pesanKeranjangGgs("beauty", rentang, form);
+    expect(pesan).toContain("*Total*\nJumlah treatment: 2\nTotal: Harga akan ditotalkan oleh admin kasir GGS.");
+    expect(pesan).not.toContain("Perkiraan total bayar");
+    expect(totalGgs([cari("hair", "Potong rambut")])?.hemat).toBeNull();
   });
 
   it("mengenali treatment di halaman Pesanan dan studio tujuannya", () => {

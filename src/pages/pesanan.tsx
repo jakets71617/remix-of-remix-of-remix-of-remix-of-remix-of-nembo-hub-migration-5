@@ -9,6 +9,7 @@ import {
   GGS_CATATAN_TOTAL,
   GGS_PROMO_KODE,
   GGS_REKENING,
+  GGS_TOTAL_OLEH_ADMIN,
   totalGgs,
   GGS_STUDIO,
   hargaNormalGgs,
@@ -70,7 +71,7 @@ export default function PesananPage() {
       nama: nama.trim(),
       tanggal,
       jam,
-      total: totalGgs(grup.items).bayar,
+      total: totalGgs(grup.items)?.bayar ?? "ditotalkan oleh admin",
       items: grup.items.map((i) => ({ nama: i.t.nama, kelompok: i.kelompok, harga: hargaPromoGgsTeks(i.t) ?? hargaNormalGgs(i.t) })),
     });
     hapusPesananGgs(grup.items.map((i) => i.kunci));
@@ -185,14 +186,16 @@ export default function PesananPage() {
                   {perStudio.map(({ studio, items: daftar }) => (
                     <div key={studio.id} className="pesanan-sum-row">
                       <dt>GGS {studio.nama} · {daftar.length} treatment</dt>
-                      <dd>{totalGgs(daftar).bayar}</dd>
+                      <dd>{totalGgs(daftar)?.bayar ?? "Ditotalkan admin"}</dd>
                     </div>
                   ))}
+                  {total && (
+                    <>
                   <div className="pesanan-sum-row pesanan-sum-muted">
                     <dt>Harga normal</dt>
                     <dd><s>{total.normal}</s></dd>
                   </div>
-                  {total.hemat && (
+                  {total.hemat !== null && (
                     <div className="pesanan-sum-row pesanan-sum-hemat">
                       <dt>Hemat kode {GGS_PROMO_KODE}</dt>
                       <dd>− {total.hemat}</dd>
@@ -202,8 +205,10 @@ export default function PesananPage() {
                     <dt>Perkiraan total</dt>
                     <dd>{total.bayar}</dd>
                   </div>
+                    </>
+                  )}
                 </dl>
-                <p className="pesanan-note">{GGS_CATATAN_TOTAL}</p>
+                <p className="pesanan-note">{total ? GGS_CATATAN_TOTAL : `Ada treatment dengan harga rentang, jadi totalnya belum bisa dihitung di sini. ${GGS_TOTAL_OLEH_ADMIN}`}</p>
               </section>
               {rekening}
 
@@ -240,7 +245,7 @@ export default function PesananPage() {
                           <li key={`${it.kelompok}|${it.nama}`}>{it.nama} <span>· {it.harga}</span></li>
                         ))}
                       </ul>
-                      {r.total && <p className="pesanan-history-total">Perkiraan total <span>{r.total}</span></p>}
+                      {r.total && <p className="pesanan-history-total">Total <span>{r.total}</span></p>}
                     </div>
                     <button type="button" onClick={() => hapusRiwayatGgs(r.id)} className="ggs-remove" aria-label={`Hapus riwayat GGS ${r.studio} ${tanggalGgs(r.tanggal)}`}>
                       <X className="h-4 w-4" aria-hidden="true" />
