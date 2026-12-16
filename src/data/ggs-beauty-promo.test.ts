@@ -8,6 +8,7 @@ import {
   itemPesananGgs,
   kunciTreatmentGgs,
   pesanKeranjangGgs,
+  totalGgs,
   pesanPromoGgs,
   promoGgsAktif,
   studioKategoriGgs,
@@ -95,11 +96,22 @@ describe("promo GGS Beauty", () => {
         "Harga normal: Rp130.000",
         "Harga promo: Rp91.000 (diskon 30%)",
         "",
+        "*Total*",
+        "Jumlah treatment: 1",
+        "Total harga normal: Rp130.000",
+        "Hemat: Rp39.000",
+        "Total bayar: Rp91.000",
+        "",
         "*Promo*",
         "Kode promo: GGSXNEMPO",
         "Sumber: Nempo.id",
         "",
-        "Mohon konfirmasi jadwal dan cara pembayarannya. Terima kasih.",
+        "*Pembayaran*",
+        "Bank: BCA",
+        "No. Rekening: 1483026009",
+        "Atas Nama: IMEL AMELIA",
+        "",
+        "Mohon konfirmasi jadwalnya, bukti transfer saya kirim setelah itu. Terima kasih.",
       ].join("\n"),
     );
   });
@@ -112,6 +124,18 @@ describe("promo GGS Beauty", () => {
     expect(pesan).toContain("Harga promo: tidak termasuk promo");
     expect(pesan).toContain("Kode promo: GGSXNEMPO");
     expect(waKeranjangGgsUrl("beauty", items, form).startsWith("https://wa.me/6282342777723?text=")).toBe(true);
+  });
+
+  it("menjumlahkan total pesanan: promo 30% untuk yang ikut promo, harga normal untuk yang tidak", () => {
+    // Waxing kaki 130.000 -> 91.000 (promo), Potong rambut 50.000 (tidak promo)
+    expect(totalGgs([cari("body", "Waxing kaki"), cari("hair", "Potong rambut")])).toEqual({ normal: "Rp180.000", hemat: "Rp39.000", bayar: "Rp141.000" });
+    // Press On Nail 50.000-100.000 -> 35.000-70.000: total ikut rentang
+    expect(totalGgs([cari("body", "Waxing kaki"), cari("nail", "Press On Nail")])).toEqual({
+      normal: "Rp180.000 – Rp230.000",
+      hemat: "Rp54.000 – Rp69.000",
+      bayar: "Rp126.000 – Rp161.000",
+    });
+    expect(totalGgs([cari("hair", "Potong rambut")]).hemat).toBeNull();
   });
 
   it("mengenali treatment di halaman Pesanan dan studio tujuannya", () => {

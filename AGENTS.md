@@ -57,3 +57,4 @@ use the editor.
 - GGS promo surfaces use the `--ggs-*` pink/black tokens and no star or sparkle icons; the promo page ends with the poster-style studio contact strip whose Book Now opens the `/pesanan` page; why: the owner wants GGS's own pink-black look and dislikes star icons.
 - The mobile bottom navigation's fourth item is Pesanan (`/pesanan`), not Portofolio; the portfolio page stays reachable from the homepage; why: the owner wants orders one tap away.
 - The `/pesanan` page adds and removes treatments in place through `GgsTreatmentPicker`, never by linking back to the promo page; why: leaving the page loses what the visitor already typed in the order form.
+- Order totals come from `totalGgs` and the payment account from `GGS_REKENING` in the promo data module; the `/pesanan` summary and the WhatsApp message both read them; why: the amount and account the visitor sees must match what the studio receives.

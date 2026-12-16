@@ -3280,6 +3280,21 @@ html, body, #root {
 .pesanan-history-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .75rem; padding: .9rem 1rem; }
 .pesanan-history-items { margin-top: .45rem; display: grid; gap: .15rem; font-size: .82rem; line-height: 1.45; }
 .pesanan-history-items span { color: var(--ggs-pink); font-weight: 700; white-space: nowrap; }
+.pesanan-history-total { margin-top: .45rem; padding-top: .45rem; border-top: 1px dashed var(--ggs-line); font-size: .82rem; font-weight: 700; }
+.pesanan-history-total span { color: var(--ggs-pink); }
+.pesanan-summary dl { margin-top: .7rem; display: grid; gap: .5rem; font-variant-numeric: tabular-nums; }
+.pesanan-sum-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .75rem; font-size: .86rem; }
+.pesanan-sum-row dd { text-align: right; font-weight: 700; }
+.pesanan-sum-muted { color: var(--ggs-muted); }
+.pesanan-sum-muted dd { font-weight: 500; }
+.pesanan-sum-hemat dd { color: var(--ggs-pink); }
+.pesanan-sum-total { margin-top: .2rem; padding-top: .7rem; border-top: 1px dashed var(--ggs-line); font-size: 1rem; font-weight: 800; }
+.pesanan-sum-total dd { font-size: 1.15rem; font-weight: 800; color: var(--ggs-pink); }
+.pesanan-bank { display: grid; gap: .15rem; }
+.pesanan-bank-name { font-size: .95rem; font-weight: 800; }
+.pesanan-bank-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
+.pesanan-bank-no { font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pesanan-copy { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .8rem; border-radius: 9999px; font-size: .78rem; font-weight: 700; color: var(--ggs-pink); border: 1.5px solid var(--ggs-pink); }
 .pesanan-picker { min-width: 0; }
 .pesanan-picker .ggs-studio-switch { margin-top: 0; max-width: none; }
 .pesanan-picker .ggs-groups { grid-template-columns: minmax(0, 1fr); }

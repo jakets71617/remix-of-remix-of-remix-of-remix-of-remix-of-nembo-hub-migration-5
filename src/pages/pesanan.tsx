@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ChevronUp, MessageCircle, Plus, Trash2, X } from "lucide-react";
+import { Check, ChevronUp, Copy, MessageCircle, Plus, Trash2, X } from "lucide-react";
 import { GgsTreatmentPicker } from "@/components/ggs-treatment-picker";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
@@ -7,6 +7,8 @@ import { catatRiwayatGgs, hapusPesananGgs, hapusRiwayatGgs, usePesananGgs, useRi
 import {
   GGS_PROMO_BERLAKU_SAMPAI,
   GGS_PROMO_KODE,
+  GGS_REKENING,
+  totalGgs,
   GGS_STUDIO,
   hargaNormalGgs,
   hargaPromoGgsTeks,
@@ -30,7 +32,26 @@ export default function PesananPage() {
   const [jam, setJam] = useState("");
   const [catatan, setCatatan] = useState("");
   const [terkirim, setTerkirim] = useState<string | null>(null);
+  const [disalin, setDisalin] = useState(false);
+  const salinRekening = () => {
+    void navigator.clipboard?.writeText(GGS_REKENING.nomor).then(() => setDisalin(true), () => setDisalin(false));
+  };
+  const rekening = (
+    <div className="pesanan-card pesanan-bank">
+      <p className="ggs-form-label">Transfer ke rekening</p>
+      <p className="pesanan-bank-name">{GGS_REKENING.bank}</p>
+      <div className="pesanan-bank-row">
+        <p className="pesanan-bank-no"><span className="sr-only">Nomor rekening </span>{GGS_REKENING.nomor}</p>
+        <button type="button" onClick={salinRekening} className="pesanan-copy" aria-label="Salin nomor rekening">
+          {disalin ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+          {disalin ? "Tersalin" : "Salin"}
+        </button>
+      </div>
+      <p className="pesanan-sub">Atas nama {GGS_REKENING.atasNama}</p>
+    </div>
+  );
   const ada = items.length > 0;
+  const total = totalGgs(items);
   const perStudio = GGS_STUDIO.map((studio) => ({ studio, items: items.filter((i) => i.studio === studio.id) })).filter((g) => g.items.length > 0);
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp studio dari klik ini.
@@ -48,6 +69,7 @@ export default function PesananPage() {
       nama: nama.trim(),
       tanggal,
       jam,
+      total: totalGgs(grup.items).bayar,
       items: grup.items.map((i) => ({ nama: i.t.nama, kelompok: i.kelompok, harga: hargaPromoGgsTeks(i.t) ?? hargaNormalGgs(i.t) })),
     });
     hapusPesananGgs(grup.items.map((i) => i.kunci));
@@ -69,9 +91,12 @@ export default function PesananPage() {
           </header>
 
           {terkirim && (
-            <p className="pesanan-card pesanan-sent" role="status">
-              Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio.
-            </p>
+            <>
+              <p className="pesanan-card pesanan-sent" role="status">
+                Pesanan GGS {terkirim} sudah dibuka di WhatsApp. Tekan kirim di WhatsApp supaya sampai ke studio, lalu transfer ke rekening di bawah ini. Nomor rekeningnya juga sudah tertulis di pesan WhatsApp.
+              </p>
+              {!ada && rekening}
+            </>
           )}
 
           <form onSubmit={kirim} className="ggs-form">
@@ -153,6 +178,33 @@ export default function PesananPage() {
                 </label>
               </div>
 
+              <section className="pesanan-card pesanan-summary" aria-labelledby="pesanan-ringkasan">
+                <h2 id="pesanan-ringkasan" className="pesanan-h2">Ringkasan pembayaran</h2>
+                <dl>
+                  {perStudio.map(({ studio, items: daftar }) => (
+                    <div key={studio.id} className="pesanan-sum-row">
+                      <dt>GGS {studio.nama} · {daftar.length} treatment</dt>
+                      <dd>{totalGgs(daftar).bayar}</dd>
+                    </div>
+                  ))}
+                  <div className="pesanan-sum-row pesanan-sum-muted">
+                    <dt>Harga normal</dt>
+                    <dd><s>{total.normal}</s></dd>
+                  </div>
+                  {total.hemat && (
+                    <div className="pesanan-sum-row pesanan-sum-hemat">
+                      <dt>Hemat kode {GGS_PROMO_KODE}</dt>
+                      <dd>− {total.hemat}</dd>
+                    </div>
+                  )}
+                  <div className="pesanan-sum-row pesanan-sum-total">
+                    <dt>Total bayar</dt>
+                    <dd>{total.bayar}</dd>
+                  </div>
+                </dl>
+              </section>
+              {rekening}
+
               <div className="pesanan-send">
                 {perStudio.map(({ studio }) => (
                   <button key={studio.id} type="submit" name="studio" value={studio.id} disabled={!aktif} className="ggs-form-submit">
@@ -186,6 +238,7 @@ export default function PesananPage() {
                           <li key={`${it.kelompok}|${it.nama}`}>{it.nama} <span>· {it.harga}</span></li>
                         ))}
                       </ul>
+                      {r.total && <p className="pesanan-history-total">Total bayar <span>{r.total}</span></p>}
                     </div>
                     <button type="button" onClick={() => hapusRiwayatGgs(r.id)} className="ggs-remove" aria-label={`Hapus riwayat GGS ${r.studio} ${tanggalGgs(r.tanggal)}`}>
                       <X className="h-4 w-4" aria-hidden="true" />

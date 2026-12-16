@@ -12,6 +12,7 @@ export type GgsRiwayat = {
   nama: string;
   tanggal: string;
   jam: string;
+  total?: string;
   items: { nama: string; kelompok: string; harga: string }[];
 };
 

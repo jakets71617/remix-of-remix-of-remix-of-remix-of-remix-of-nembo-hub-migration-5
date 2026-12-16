@@ -309,7 +309,14 @@ const bagianPemesan = (f: GgsPesanan) => ({
 });
 const BAGIAN_PROMO = { judul: "Promo", baris: [`Kode promo: ${GGS_PROMO_KODE}`, `Sumber: Nempo.id`] };
 const salamGgs = (studio: GgsStudioId) => `Halo GGS ${ggsStudio(studio).nama}, saya ingin reservasi dengan promo dari Nempo.id.`;
-const PENUTUP_GGS = "Mohon konfirmasi jadwal dan cara pembayarannya. Terima kasih.";
+const PENUTUP_GGS = "Mohon konfirmasi jadwalnya, bukti transfer saya kirim setelah itu. Terima kasih.";
+
+/** Rekening tujuan pembayaran pesanan GGS; ikut tertulis di pesan WhatsApp. */
+export const GGS_REKENING = { bank: "BCA", nomor: "1483026009", atasNama: "IMEL AMELIA" };
+const BAGIAN_PEMBAYARAN = {
+  judul: "Pembayaran",
+  baris: [`Bank: ${GGS_REKENING.bank}`, `No. Rekening: ${GGS_REKENING.nomor}`, `Atas Nama: ${GGS_REKENING.atasNama}`],
+};
 
 type GgsBarisPesanan = { t: GgsTreatment; kelompok: string };
 
@@ -327,6 +334,39 @@ const bagianTreatment = (judul: string, { t, kelompok }: GgsBarisPesanan) => {
   };
 };
 
+const rentang = (dari: number, sampai: number, mulai: boolean) =>
+  mulai ? `Mulai ${ggsRupiah(dari)}` : sampai > dari ? `${ggsRupiah(dari)} – ${ggsRupiah(sampai)}` : ggsRupiah(dari);
+
+/**
+ * Jumlah harga pesanan. Treatment berharga rentang membuat totalnya ikut rentang,
+ * dan harga "mulai dari" membuat totalnya "Mulai ...", supaya tidak menjanjikan angka pasti.
+ */
+export function totalGgs(items: { t: GgsTreatment }[]): { normal: string; hemat: string | null; bayar: string } {
+  const bayar = (n: number, t: GgsTreatment) => (t.promo ? hargaPromoGgs(n) : n);
+  let nDari = 0, nSampai = 0, bDari = 0, bSampai = 0;
+  for (const { t } of items) {
+    const atas = t.sampai ?? t.dari;
+    nDari += t.dari;
+    nSampai += atas;
+    bDari += bayar(t.dari, t);
+    bSampai += bayar(atas, t);
+  }
+  const mulai = items.some(({ t }) => t.mulai);
+  return {
+    normal: rentang(nDari, nSampai, mulai),
+    hemat: nDari > bDari ? rentang(nDari - bDari, nSampai - bSampai, mulai) : null,
+    bayar: rentang(bDari, bSampai, mulai),
+  };
+}
+
+const bagianTotal = (items: GgsBarisPesanan[]) => {
+  const total = totalGgs(items);
+  return {
+    judul: "Total",
+    baris: [`Jumlah treatment: ${items.length}`, `Total harga normal: ${total.normal}`, total.hemat && `Hemat: ${total.hemat}`, `Total bayar: ${total.bayar}`],
+  };
+};
+
 /** Satu pesan untuk satu studio; beberapa treatment menjadi bagian "Treatment 1", "Treatment 2", dst. */
 export function pesanKeranjangGgs(studio: GgsStudioId, items: GgsBarisPesanan[], f: GgsPesanan): string {
   return susunPesanWa({
@@ -335,7 +375,9 @@ export function pesanKeranjangGgs(studio: GgsStudioId, items: GgsBarisPesanan[],
     bagian: [
       bagianPemesan(f),
       ...items.map((it, i) => bagianTreatment(items.length > 1 ? `Treatment ${i + 1}` : "Treatment", it)),
+      bagianTotal(items),
       BAGIAN_PROMO,
+      BAGIAN_PEMBAYARAN,
     ],
     penutup: PENUTUP_GGS,
   });
