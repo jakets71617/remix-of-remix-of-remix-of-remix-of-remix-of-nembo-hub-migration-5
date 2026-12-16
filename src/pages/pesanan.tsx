@@ -8,6 +8,8 @@ import {
   GGS_PROMO_BERLAKU_SAMPAI,
   GGS_CATATAN_TOTAL,
   GGS_PROMO_KODE,
+  GGS_JENIS_KELAMIN,
+  GGS_STATUS_PEMESAN,
   GGS_REKENING,
   GGS_TOTAL_OLEH_ADMIN,
   totalGgs,
@@ -16,10 +18,12 @@ import {
   hargaPromoGgsTeks,
   itemPesananGgs,
   jamGgs,
+  labelNomorIndukGgs,
   tanggalGgs,
   promoGgsAktif,
   waKeranjangGgsUrl,
   type GgsItemPesanan,
+  type GgsPesanan,
   type GgsStudioId,
 } from "@/data/ggs-beauty-promo";
 
@@ -30,6 +34,11 @@ export default function PesananPage() {
   const [pilih, setPilih] = useState(false);
   const items = kunciDipilih.map(itemPesananGgs).filter((x): x is GgsItemPesanan => x !== null);
   const [nama, setNama] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [jenisKelamin, setJenisKelamin] = useState<GgsPesanan["jenisKelamin"] | "">("");
+  const [status, setStatus] = useState<GgsPesanan["status"] | "">("");
+  const [nomorInduk, setNomorInduk] = useState("");
+  const labelInduk = labelNomorIndukGgs(status);
   const [tanggal, setTanggal] = useState("");
   const [jam, setJam] = useState("");
   const [catatan, setCatatan] = useState("");
@@ -62,8 +71,8 @@ export default function PesananPage() {
     const tombol = (e.nativeEvent as SubmitEvent).submitter;
     const studioId = (tombol instanceof HTMLButtonElement ? tombol.value : perStudio[0]?.studio.id) as GgsStudioId | undefined;
     const grup = perStudio.find((g) => g.studio.id === studioId);
-    if (!grup) return;
-    window.open(waKeranjangGgsUrl(grup.studio.id, grup.items, { nama, tanggal, jam, catatan }), "_blank", "noopener,noreferrer");
+    if (!grup || !jenisKelamin || !status) return;
+    window.open(waKeranjangGgsUrl(grup.studio.id, grup.items, { nama, whatsapp, jenisKelamin, status, nomorInduk, tanggal, jam, catatan }), "_blank", "noopener,noreferrer");
     catatRiwayatGgs({
       id: String(Date.now()),
       waktu: new Date().toISOString(),
@@ -160,6 +169,38 @@ export default function PesananPage() {
                   <span className="ggs-form-label">Nama</span>
                   <input required value={nama} onChange={(e) => setNama(e.target.value)} maxLength={60} autoComplete="name" className="ggs-input" placeholder="Nama kamu" />
                 </label>
+                <label className="ggs-field">
+                  <span className="ggs-form-label">Nomor WhatsApp</span>
+                  <input required type="tel" inputMode="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} pattern="[0-9+ \-]{9,18}" title="Isi nomor WhatsApp yang aktif, contoh 0812 3456 7890" maxLength={18} autoComplete="tel" className="ggs-input" placeholder="0812 3456 7890" />
+                </label>
+                <fieldset className="ggs-field pesanan-choice">
+                  <legend className="ggs-form-label">Jenis kelamin</legend>
+                  <div className="pesanan-choice-row">
+                    {GGS_JENIS_KELAMIN.map((j) => (
+                      <label key={j} className="pesanan-choice-opt">
+                        <input required type="radio" name="jenis-kelamin" value={j} checked={jenisKelamin === j} onChange={() => setJenisKelamin(j)} />
+                        <span>{j}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="ggs-field pesanan-choice">
+                  <legend className="ggs-form-label">Status</legend>
+                  <div className="pesanan-choice-row">
+                    {GGS_STATUS_PEMESAN.map((x) => (
+                      <label key={x} className="pesanan-choice-opt">
+                        <input required type="radio" name="status-pemesan" value={x} checked={status === x} onChange={() => setStatus(x)} />
+                        <span>{x}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                {labelInduk && (
+                  <label className="ggs-field">
+                    <span className="ggs-form-label">{labelInduk}</span>
+                    <input required value={nomorInduk} onChange={(e) => setNomorInduk(e.target.value)} inputMode="numeric" maxLength={30} className="ggs-input" placeholder={status === "Pelajar" ? "NIS atau NISN" : "NIM"} />
+                  </label>
+                )}
                 <div className="ggs-field-row">
                   <label className="ggs-field">
                     <span className="ggs-form-label">Tanggal</span>
@@ -171,8 +212,8 @@ export default function PesananPage() {
                   </label>
                 </div>
                 <label className="ggs-field">
-                  <span className="ggs-form-label">Catatan (opsional)</span>
-                  <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} maxLength={300} rows={2} className="ggs-input" placeholder="Permintaan khusus" />
+                  <span className="ggs-form-label">Keterangan lain (opsional)</span>
+                  <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} maxLength={300} rows={2} className="ggs-input" placeholder="Permintaan khusus atau info tambahan" />
                 </label>
                 <label className="ggs-field">
                   <span className="ggs-form-label">Kode promo</span>

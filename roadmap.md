@@ -202,3 +202,5 @@
 - [x] Halaman Pesanan: ringkasan total seperti checkout + rekening BCA (1483026009 a.n. IMEL AMELIA) di halaman dan pesan WhatsApp
 - [x] Halaman Pesanan: catatan bahwa total harga disesuaikan dan dikonfirmasi admin kasir (halaman + pesan WhatsApp)
 - [x] Halaman Pesanan: tanpa total bila ada harga rentang, diganti tulisan harga ditotalkan admin
+- [x] Formulir Pesanan: nomor WhatsApp, jenis kelamin, status umum/pelajar/mahasiswa, keterangan lain
+- [x] Formulir Pesanan: nomor induk pelajar / nomor identitas mahasiswa bila status pelajar atau mahasiswa
